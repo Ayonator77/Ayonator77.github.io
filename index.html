@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>
   // Set the theme before the page draws, so that it doesn't flash.
   try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
@@ -178,7 +178,7 @@
         <dt>Code</dt><dd>Private repository</dd>
       </dl>
     </div>
-    <img src="images/groggl-home-cave.webp" width="1200" height="750" alt="Grog attacks a boar beside a stone lamp in the home cave">
+    <figure class="clip"><a class="shot" href="images/groggl-fight.webp" data-clip="images/groggl-fight" data-one-theme><img src="images/groggl-fight.webp" width="1000" height="800" alt="Grog attacks a boar with a spear beside a stone lamp in the home cave"></a></figure>
   </div>
   <div class="pad">
     <dl class="facts">
@@ -188,7 +188,7 @@
     </dl>
     <div class="shots">
       <figure class="wide"><a class="shot" href="images/groggl-jump-preview.webp"><img src="images/groggl-jump-preview.webp" width="1920" height="1130" loading="lazy" alt="The full editor on the home cave. Green and red arcs show jumps to the left and right of Grog, with a ghost figure at each landing point"></a><figcaption><b>Jump Preview.</b> See where the player can land without playing the level. Green jumps reach the ground, and red jumps hit something first.</figcaption></figure>
-      <figure class="wide"><a class="shot" href="images/groggl-3d-layers.webp"><img src="images/groggl-3d-layers.webp" width="1920" height="1130" loading="lazy" alt="A mountain level turned in 3D, so that the foreground, middle ground, background, and sky stand apart"></a><figcaption><b>3D layer view.</b> Turn a level to check the depth of its background layers. The white frame shows what the game camera sees.</figcaption></figure>
+      <figure class="wide clip"><a class="shot" href="images/groggl-3d-layers.webp" data-clip="images/groggl-3d-layers" data-one-theme><img src="images/groggl-3d-layers.webp" width="1344" height="792" loading="lazy" alt="A mountain level turned in 3D, so that the foreground, middle ground, background, and sky stand apart"></a><figcaption><b>3D layer view.</b> Turn a level to check the depth of its background layers. The white frame shows what the game camera sees.</figcaption></figure>
       <figure class="wide"><a class="shot" href="images/groggl-dialogue-editor.webp"><img src="images/groggl-dialogue-editor.webp" style="object-fit: contain; background: #181b21" width="1280" height="720" loading="lazy" alt="A conversation drawn as seven connected boxes, with the conditions of the selected box on the right"></a><figcaption><b>Dialogue Editor.</b> Write conversations as graphs of lines, choices, and conditions. The editor checks each graph for problems.</figcaption></figure>
       <figure class="wide"><a class="shot" href="images/groggl-hitbox-editor.webp"><img src="images/groggl-hitbox-editor.webp" width="1920" height="1130" loading="lazy" alt="Grog thrusts a spear. A yellow box marks his body, an orange box marks the attack, and a strip of 31 frames runs below"></a><figcaption><b>Hitbox Editor.</b> Draw the attack box for each frame of a combo. Orange frames deal damage.</figcaption></figure>
       <figure class="wide"><a class="shot" href="images/groggl-animation-editor.webp"><img src="images/groggl-animation-editor.webp" width="1920" height="1130" loading="lazy" alt="Animation Editor with a list of states, a large preview of Grog running with a spear, and a strip of 16 frames"></a><figcaption><b>Animation Editor.</b> Set the sprite sheets, frame rate, and playback for each state. Each weapon has its own set.</figcaption></figure>
