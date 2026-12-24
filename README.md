@@ -16,7 +16,8 @@ The site is plain HTML, CSS, and JavaScript. It has no build step and no framewo
 
 1. Change the text in `index.html`.
 2. To preview, run `python -m http.server` in this folder, and then open <http://localhost:8000>.
-3. Commit and push to `main`. GitHub Pages publishes the change in about a minute.
+3. If you changed `style.css` or `main.js`, increase the `?v=` number on both links at the top of `index.html`. Otherwise, browsers can use the old file for 10 minutes.
+4. Commit and push to `main`. GitHub Pages publishes the change in about a minute.
 
 Formulas use MathML, which browsers display without a library.
 
