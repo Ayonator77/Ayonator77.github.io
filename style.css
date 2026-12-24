@@ -132,8 +132,11 @@ figcaption b { font-weight: 620; color: var(--strong, #fff); }
 .ml article { display: grid; gap: 10px; align-content: start; }
 .ml p { color: var(--soft); }
 .ml .tech { font-size: 15.5px; color: var(--ink); }
-.ml .list { display: grid; gap: 30px; align-content: space-between; }
-.ml .list article { padding-top: 20px; border-top: 1px solid var(--rule); }
+.lede { max-width: 44em; margin-bottom: clamp(30px, 3.5vw, 48px); font-size: 20px; line-height: 1.45; }
+.ml h4 { margin: 8px 0 0; font-size: 17px; font-weight: 640; }
+.ml .meta { margin-top: 12px; }
+.ml h3 { margin-top: 10px; }
+.light .ml .shot img { aspect-ratio: 1500 / 840; }
 .go { justify-self: start; padding: 6px 0; font-weight: 600; }
 svg text { font: 500 15px Archivo, Arial, sans-serif; fill: var(--soft); }
 svg .s { font-weight: 650; fill: var(--link); }
@@ -154,7 +157,7 @@ svg .s { font-weight: 650; fill: var(--link); }
 .light .shot img { aspect-ratio: 1; object-fit: contain; }
 .light .paper { background: #fff; }
 .study h3:not(:first-child) { margin-top: 32px; }
-.study .formula { overflow-x: auto; padding-block: 4px; }
+.formula { overflow-x: auto; padding-block: 4px; }
 math { font-size: 1.06em; }
 .formula math { font-size: 1.15em; }
 
