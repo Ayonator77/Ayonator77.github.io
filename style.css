@@ -14,6 +14,9 @@
   --space-soft: #bcc0ca;
   --gutter: max(5vw, 20px);
 }
+/* index.html sets data-theme. Without JavaScript, the page follows the system theme. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -52,9 +55,13 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .bar a { color: var(--ink); text-decoration: none; }
 .bar > a { font-weight: 600; }
-.bar nav { display: flex; gap: 26px; }
-.bar nav a { padding: 12px 0; font-size: 17.5px; }
+.bar nav { display: flex; gap: 26px; margin-left: auto; }
+.bar nav a { padding: 12px 0; font-size: 17.5px; white-space: nowrap; }
 .bar nav a:hover { text-decoration: underline; }
+.theme { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--ink); cursor: pointer; }
+.theme:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.theme svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-theme]) .theme, [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
 /* Introduction and planet */
 .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 24px 5vw; padding-block: clamp(24px, 3vw, 44px); }
@@ -193,10 +200,13 @@ dialog button { position: absolute; top: 10px; right: 16px; min-height: 44px; pa
   .rows li > p { grid-column: 1 / -1; grid-row: 2; }
   .end .actions { justify-content: flex-start; }
 }
-@media (max-width: 600px) {
+@media (max-width: 680px) {
+  .bar { gap: 10px; }
   .bar > a { display: none; }
-  .bar nav { flex: 1; justify-content: space-between; gap: 12px; }
-  .bar nav a { font-size: 16.5px; }
+  .bar nav { flex: 1; justify-content: space-between; gap: 6px; }
+  .bar nav a { font-size: clamp(14px, 4.4vw, 16.5px); }
+}
+@media (max-width: 600px) {
   .skills, .facts, .steps, .proof { grid-template-columns: minmax(0, 1fr); }
   .shots figure, .shots .wide { grid-column: 1 / -1; }
   .facts dd { font-size: 44px; }

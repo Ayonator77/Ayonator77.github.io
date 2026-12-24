@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayodeji Odetola | Game engine, graphics, and machine learning developer</title>
+<title>Ayodeji Odetola | Game engines, graphics, machine learning, and applied mathematics</title>
 <meta name="description" content="Ayodeji Odetola builds C++ game engines, GPU simulations, and PyTorch models. See projects, screenshots, and code.">
 <link rel="canonical" href="https://ayonator77.github.io/">
 <meta property="og:title" content="Ayodeji Odetola">
-<meta property="og:description" content="Game engine, graphics, and machine learning developer.">
+<meta property="og:description" content="Software developer in game engines, graphics, machine learning, and applied mathematics.">
 <meta property="og:image" content="https://ayonator77.github.io/images/og.jpg">
 <meta property="og:url" content="https://ayonator77.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,6 +16,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Set the theme before the page draws, so that it doesn't flash.
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+  if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+</script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -29,13 +34,17 @@
     <a href="#progress">In progress</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="theme" type="button" aria-label="Switch theme">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+  </button>
 </header>
 
 <main id="top">
 <section class="intro pad">
   <div>
     <h1>Ayodeji Odetola</h1>
-    <p class="role">Game engine, graphics, and machine learning developer</p>
+    <p class="role">Software developer in game engines, graphics, machine learning, and applied mathematics</p>
     <p class="about">I write game engines and GPU simulations in C++, and machine learning models in PyTorch. My largest project is a 2D engine and level editor with 1,060 automated tests. I'm available for freelance work.</p>
     <div class="actions">
       <a class="button main" href="#combinatorics">View research</a>

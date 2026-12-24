@@ -1,6 +1,7 @@
-// Two small features, no libraries:
+// Three small features, no libraries:
 //   1. The planet at the top of the page (WebGL 2).
 //   2. Screenshots that open full size in a dialog.
+//   3. The light and dark theme button.
 // The page works without this file. It shows a still image of the planet, and
 // each screenshot links to its image file.
 
@@ -264,3 +265,35 @@ for (const link of document.querySelectorAll("a.shot")) {
   });
 }
 viewer.addEventListener("click", (event) => { if (event.target.tagName !== "IMG") viewer.close(); });
+
+// ----------------------------------------------------------------- 3. Theme
+// A script in index.html sets the first theme. The page follows the system
+// theme until the visitor chooses the other one.
+const root = document.documentElement;
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const systemTheme = () => (systemDark.matches ? "dark" : "light");
+const themeButton = document.querySelector(".theme");
+const darkImages = document.querySelectorAll('source[media="(prefers-color-scheme: dark)"]');
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  for (const source of darkImages) source.media = theme === "dark" ? "all" : "not all";
+  const label = `Use ${theme === "dark" ? "light" : "dark"} theme`;
+  themeButton.setAttribute("aria-label", label);
+  themeButton.title = label;
+}
+
+themeButton.addEventListener("click", () => {
+  const theme = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  try { // storage can be blocked, and then the choice lasts until the page closes
+    if (theme === systemTheme()) localStorage.removeItem("theme");
+    else localStorage.setItem("theme", theme);
+  } catch {}
+});
+systemDark.addEventListener("change", () => {
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch {}
+  if (!saved) setTheme(systemTheme());
+});
+setTheme(root.dataset.theme);
