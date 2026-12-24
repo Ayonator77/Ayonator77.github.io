@@ -1,0 +1,3 @@
+animations/build/
+animations/*.npy
+animations/__pycache__/

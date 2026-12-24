@@ -261,10 +261,27 @@ for (const link of document.querySelectorAll("a.shot")) {
     const image = viewer.querySelector("img");
     image.src = thumbnail.currentSrc || link.href; // currentSrc picks the dark version in the dark theme
     image.alt = thumbnail.alt;
+    showClip(link);
     viewer.showModal();
   });
 }
-viewer.addEventListener("click", (event) => { if (event.target.tagName !== "IMG") viewer.close(); });
+viewer.addEventListener("click", (event) => { if (!event.target.matches("img, video")) viewer.close(); });
+
+// In the viewer, an animation replaces its still image and gets full controls.
+function showClip(link) {
+  if (!link.dataset.clip) return;
+  const video = document.createElement("video");
+  Object.assign(video, { controls: true, loop: true, muted: true, playsInline: true, autoplay: !stillness.matches, src: clipUrl(link) });
+  const image = link.querySelector("img");
+  video.setAttribute("aria-label", image.alt);
+  video.style.setProperty("--shape", image.naturalWidth / image.naturalHeight);
+  viewer.append(video);
+  viewer.classList.add("playing");
+}
+viewer.addEventListener("close", () => {
+  viewer.querySelector("video")?.remove();
+  viewer.classList.remove("playing");
+});
 
 // ----------------------------------------------------------------- 3. Theme
 // A script in index.html sets the first theme. The page follows the system
@@ -281,6 +298,7 @@ function setTheme(theme) {
   const label = `Use ${theme === "dark" ? "light" : "dark"} theme`;
   themeButton.setAttribute("aria-label", label);
   themeButton.title = label;
+  root.dispatchEvent(new Event("themechange"));
 }
 
 themeButton.addEventListener("click", () => {
@@ -297,3 +315,43 @@ systemDark.addEventListener("change", () => {
   if (!saved) setTheme(systemTheme());
 });
 setTheme(root.dataset.theme);
+
+// ------------------------------------------------------------ 4. Animations
+// The page shows a still image first. The video loads when the figure comes
+// into view, and pauses when it leaves. Visitors who prefer reduced motion see
+// the still image until they press Play.
+const stillness = matchMedia("(prefers-reduced-motion: reduce)");
+const clipUrl = (link) => link.dataset.clip + (root.dataset.theme === "dark" ? "-dark" : "") + ".mp4";
+
+for (const link of document.querySelectorAll("[data-clip]")) {
+  let video = null, wanted = !stillness.matches, onScreen = false;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "play";
+  link.closest("figure").querySelector("figcaption").append(" ", button);
+
+  function update() {
+    button.textContent = wanted ? "Pause" : "Play";
+    button.setAttribute("aria-label", `${button.textContent} the animation`);
+    if (!wanted || !onScreen) return video?.pause();
+    if (!video) {
+      video = document.createElement("video");
+      Object.assign(video, { loop: true, muted: true, playsInline: true, src: clipUrl(link) });
+      video.setAttribute("aria-hidden", "true"); // the still image has the description
+      video.addEventListener("playing", () => link.append(video), { once: true });
+    }
+    video.play().catch((error) => {
+      if (error.name === "NotAllowedError") { wanted = false; update(); }
+    });
+  }
+
+  button.addEventListener("click", () => { wanted = !wanted; update(); });
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }, { threshold: 0.35 }).observe(link);
+  root.addEventListener("themechange", () => {
+    if (!video) return;
+    const time = video.currentTime;
+    video.src = clipUrl(link);
+    video.currentTime = time;
+    update();
+  });
+}

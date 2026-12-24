@@ -146,13 +146,10 @@ figcaption b { font-weight: 600; color: var(--strong, #fff); }
 .ml h3 { margin-top: 10px; }
 .light .ml .shot img { aspect-ratio: 1500 / 840; }
 .go { justify-self: start; padding: 6px 0; font-weight: 600; }
-svg text { font: 400 17px "STIX Two Text", serif; fill: var(--soft); }
-svg .s { font-weight: 600; fill: var(--link); }
-.noise { fill: light-dark(#cfd4de, #434956); }
-.sig { fill: var(--link); }
-.curve { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.edge { stroke: var(--ink); stroke-width: .8; stroke-dasharray: 4 3; }
-.axis { stroke: var(--soft); stroke-width: .8; }
+.clip .shot { position: relative; }
+.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.clip .shot:hover img { transform: none; }
+.play { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* Research */
 .light { --muted: var(--soft); --line: var(--rule); --strong: var(--ink); }
@@ -187,6 +184,8 @@ dialog { max-width: none; max-height: none; width: 100%; height: 100%; padding: 
 dialog[open] { display: grid; place-items: center; }
 dialog img { max-width: 100%; max-height: calc(100vh - 80px); object-fit: contain; }
 dialog img[src$=".svg"] { width: min(1200px, 100%); padding: 24px; background: var(--page); }
+dialog video { width: min(100%, calc((100vh - 80px) * var(--shape, 1))); max-height: calc(100vh - 80px); }
+dialog.playing img { display: none; }
 dialog button { position: absolute; top: 10px; right: 16px; min-height: 44px; padding: 0 16px; border: 1.5px solid #fff; border-radius: 3px; font: inherit; font-weight: 600; color: #fff; background: none; cursor: pointer; }
 
 @media (max-width: 960px) {
@@ -212,7 +211,6 @@ dialog button { position: absolute; top: 10px; right: 16px; min-height: 44px; pa
   .facts dd { font-size: 44px; }
   .meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .meta dd { margin-bottom: 10px; }
-  svg text { font-size: 24px; }
   .formula math { font-size: .8em; }
   .light .drawn .shot { padding: 6px; }
   .light .drawn .shot img, .light .ml .drawn .shot img { aspect-ratio: auto; }
