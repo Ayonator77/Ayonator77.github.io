@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the light and dark SVG files in images/ from the TikZ sources.
-# Requires LaTeX with TikZ and dvisvgm. Run it from this folder.
+# Requires LaTeX with TikZ, the stix2-type1 font package, and dvisvgm. Run it from this folder.
 set -e
 for name in route-count busiest-shift layer-split two-scale-loss; do
   latex -interaction=nonstopmode -halt-on-error -jobname="$name" "$name.tex"
