@@ -9,7 +9,8 @@ The site is plain HTML, CSS, and JavaScript. It has no build step and no framewo
 | `index.html` | All text and page structure |
 | `style.css` | Colors, type, and layout. The colors are at the top. |
 | `main.js` | The planet and the full-size screenshots |
-| `images/` | Screenshots in WebP format |
+| `images/` | Screenshots and diagrams |
+| `diagrams/` | TikZ sources for four of the diagrams. To rebuild them, run `build.sh`. |
 
 ## Edit the site
 

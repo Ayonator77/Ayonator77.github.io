@@ -1,0 +1,13 @@
+\documentclass[dvisvgm,border=2pt]{standalone}\input{style}\begin{document}
+\begin{tikzpicture}[x=2.3cm,y=2.3cm]
+ \draw[soft,line width=1pt,dash pattern=on 4pt off 3pt](.4,0)--(.4,1.85);
+ \draw[-{Stealth[length=7pt]},soft,line width=1pt](-1.5,0)--(2.55,0);\draw[-{Stealth[length=7pt]},soft,line width=1pt](-1.5,0)--(-1.5,1.95);
+ \draw[one,line width=1.6pt,dash pattern=on 5pt off 4pt,domain=.4:2.4,samples=60]plot(\x,{ln(1+exp(-\x))});
+ \draw[one,line width=2.6pt,domain=-1.45:.4,samples=60]plot(\x,{ln(1+exp(-\x))});
+ \draw[two,line width=2.6pt,domain=.4:2.4,samples=80]plot(\x,{ln(1+exp(-10*\x))});
+ \node[circle,draw=one,fill=bg,line width=1.4pt,inner sep=0pt,minimum size=6pt]at(.4,.513){};\node[pt=two]at(.4,.018){};
+ \node[below]at(.4,-.03){$\eta$};\draw[soft,line width=1pt](0,0)--(0,-.05);\node[below]at(0,-.03){$0$};\node[lab]at(-.85,-.14){Margin $\delta$};\node[lab,rotate=90]at(-1.72,.95){Loss};
+ \node[text=one,anchor=west,align=left,font=\small]at(-.62,1.42){Hard examples\\scale $R_1$};
+ \node[text=two,anchor=west,align=left,font=\small]at(.72,-.17){Easy examples, scale $R_2$};
+ \node[text=one,anchor=west,align=left,font=\small]at(1.0,.55){One scale only};
+\end{tikzpicture}\end{document}

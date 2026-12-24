@@ -1,0 +1,10 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}\usepackage{tikz,amsmath}\renewcommand\familydefault{\sfdefault}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\ifdefined\dark
+ \definecolor{ink}{HTML}{F1F2F4}\definecolor{soft}{HTML}{B4BAC6}\definecolor{rule}{HTML}{3A3F4A}\definecolor{one}{HTML}{4F8BF0}\definecolor{two}{HTML}{D97A22}\definecolor{bg}{HTML}{101114}
+\else
+ \definecolor{ink}{HTML}{14161C}\definecolor{soft}{HTML}{4D5360}\definecolor{rule}{HTML}{CDD2DB}\definecolor{one}{HTML}{0B4FD6}\definecolor{two}{HTML}{D9660A}\definecolor{bg}{HTML}{FFFFFF}
+\fi
+\color{ink}
+\tikzset{every picture/.style={line cap=round,line join=round,ink},grid/.style={rule,line width=.6pt},pt/.style={circle,fill=#1,inner sep=0pt,minimum size=6.5pt},pt/.default=ink,
+ closed/.pic={\draw[ink,line width=2.2pt](-.13,-.13)--(.13,.13)(-.13,.13)--(.13,-.13);},lab/.style={font=\normalsize,text=soft,align=center}}
