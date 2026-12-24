@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
   // Set the theme before the page draws, so that it doesn't flash.
   try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
   if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 </script>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#combinatorics">Skip to research</a>
@@ -145,7 +145,7 @@
       <p>The margin <math><mi>δ</mi></math> is the score of the correct class minus the best other score. The loss multiplies the scores by a scale <math><mi>R</mi></math> that depends on the margin:</p>
       <div class="formula"><math display="block"><mi>R</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><msub><mi>R</mi><mn>1</mn></msub></mtd><mtd><mrow><mtext>if&#160;</mtext><mi>δ</mi><mo>&lt;</mo><mi>η</mi></mrow></mtd></mtr><mtr><mtd><msub><mi>R</mi><mn>2</mn></msub></mtd><mtd><mrow><mtext>if&#160;</mtext><mi>δ</mi><mo>&#x2265;</mo><mi>η</mi></mrow></mtd></mtr></mtable></mrow></math></div>
       <p>The network learns both scales, and <math><msub><mi>R</mi><mn>2</mn></msub></math> starts ten times larger than <math><msub><mi>R</mi><mn>1</mn></msub></math>. On the harder CIFAR-100 dataset, the paper reports more test images that are close to correct, with similar overall accuracy.</p>
-      <figure class="drawn"><a class="shot" href="images/two-scale-loss.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="images/two-scale-loss-dark.svg"><img src="images/two-scale-loss.svg" width="1037" height="527" loading="lazy" alt="Loss against margin. The loss falls slowly for hard examples, then drops to almost zero at the threshold for easy examples"></picture></a><figcaption><b>Figure 12. Easy examples stop counting.</b> The loss for two classes. Above the threshold, the larger scale brings the loss close to zero, so training focuses on the rest.</figcaption></figure>
+      <figure class="clip"><a class="shot" href="images/scales.webp" data-clip="images/scales"><picture><source media="(prefers-color-scheme: dark)" srcset="images/scales-dark.webp"><img src="images/scales.webp" width="1500" height="840" loading="lazy" alt="Loss against margin for 18 examples. With two scales, the easy examples have almost no loss, and hard examples get 98% of the training effort"></picture></a><figcaption><b>Figure 12. Easy examples stop counting.</b> An animation with 18 made-up examples. Each arrow shows how strongly an example pulls on the network. The second scale grows to ten times the first, which is where training starts.</figcaption></figure>
       <h4>My work</h4>
       <ul class="did">
         <li>Implemented the loss for three network designs and four image datasets.</li>
@@ -201,10 +201,10 @@
 
 <section class="space dark" id="planet">
   <div class="lead flip">
-    <img src="images/planet-fluid.webp" width="1076" height="1010" loading="lazy" alt="A green planet with blue simulated water in its valleys">
+    <figure class="clip"><a class="shot" href="images/planet-water.webp" data-clip="images/planet-water" data-one-theme><img src="images/planet-water.webp" width="900" height="844" loading="lazy" alt="A green planet with blue simulated water in its valleys"></a></figure>
     <div class="copy">
       <h2>Planetary Fluid Simulator</h2>
-      <p class="sum">A GPU simulation of water on generated planets. The screenshot shows 32,768 particles at 77 frames per second.</p>
+      <p class="sum">A GPU simulation of water on generated planets. It runs 32,768 particles at 77 frames per second. The recording shows them hit the planet and settle in its valleys.</p>
       <ul class="did">
         <li>Wrote the fluid solver as five compute shaders.</li>
         <li>Replaced a search of every particle pair with a spatial grid, so each particle checks only nearby cells.</li>

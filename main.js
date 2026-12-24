@@ -321,14 +321,15 @@ setTheme(root.dataset.theme);
 // into view, and pauses when it leaves. Visitors who prefer reduced motion see
 // the still image until they press Play.
 const stillness = matchMedia("(prefers-reduced-motion: reduce)");
-const clipUrl = (link) => link.dataset.clip + (root.dataset.theme === "dark" ? "-dark" : "") + ".mp4";
+const clipUrl = (link) => link.dataset.clip + (root.dataset.theme === "dark" && !("oneTheme" in link.dataset) ? "-dark" : "") + ".mp4";
 
 for (const link of document.querySelectorAll("[data-clip]")) {
   let video = null, wanted = !stillness.matches, onScreen = false;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "play";
-  link.closest("figure").querySelector("figcaption").append(" ", button);
+  const figure = link.closest("figure");
+  (figure.querySelector("figcaption") || figure).append(" ", button);
 
   function update() {
     button.textContent = wanted ? "Pause" : "Play";
@@ -348,7 +349,7 @@ for (const link of document.querySelectorAll("[data-clip]")) {
   button.addEventListener("click", () => { wanted = !wanted; update(); });
   new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }, { threshold: 0.35 }).observe(link);
   root.addEventListener("themechange", () => {
-    if (!video) return;
+    if (!video || "oneTheme" in link.dataset) return;
     const time = video.currentTime;
     video.src = clipUrl(link);
     video.currentTime = time;

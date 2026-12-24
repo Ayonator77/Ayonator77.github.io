@@ -10,8 +10,8 @@ The site is plain HTML, CSS, and JavaScript. It has no build step and no framewo
 | `style.css` | Colors, type, and layout. The colors are at the top. |
 | `main.js` | The planet, the full-size screenshots, the theme button, and the animations |
 | `images/` | Screenshots and diagrams |
-| `diagrams/` | TikZ sources for four of the diagrams. To rebuild them, run `build.sh`. |
-| `animations/` | Manim sources for the two animations. To rebuild them, run `build.sh`. |
+| `diagrams/` | TikZ sources for three of the diagrams. To rebuild them, run `build.sh`. |
+| `animations/` | Manim sources for the three research animations. To rebuild them, run `build.sh`. |
 
 ## Edit the site
 
