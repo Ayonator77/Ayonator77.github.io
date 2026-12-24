@@ -1,10 +1,10 @@
 \documentclass[dvisvgm,12pt,border=2pt]{standalone}\input{style}\begin{document}
-\begin{tikzpicture}[x=1cm,y=.62cm]
- \foreach \i in {1,...,8}\foreach \j in {1,...,6}\draw[soft,opacity=.55,line width=.6pt](0,\i)--(2.8,\j+1);
+\begin{tikzpicture}[x=1.2cm,y=.74cm]
+ \foreach \i in {1,...,8}\foreach \j in {1,...,6}\draw[soft,opacity=.6,line width=.25pt](0,\i)--(2.8,\j+1);
  \foreach \i in {1,...,8}\node[pt]at(0,\i){};\foreach \j in {1,...,6}\node[pt]at(2.8,\j+1){};
- \draw[-{Stealth[length=8pt]},line width=1.4pt](3.8,4.5)--(5.2,4.5);
- \foreach \k/\y in {1/3.6,2/5.4}{\foreach \i in {1,...,8}\draw[one,opacity=.8,line width=.8pt](6.2,\i)--(8.2,\y);\foreach \j in {1,...,6}\draw[one,opacity=.8,line width=.8pt](8.2,\y)--(10.2,\j+1);}
- \foreach \i in {1,...,8}\node[pt]at(6.2,\i){};\foreach \j in {1,...,6}\node[pt]at(10.2,\j+1){};\foreach \y in {3.6,5.4}\node[pt=two,minimum size=9pt]at(8.2,\y){};
- \node[font=\bfseries]at(1.4,9.2){One layer};\node[font=\bfseries]at(8.2,9.2){Two thin layers};
- \node[lab]at(1.4,-.3){$8\times6=48$ weights};\node[lab]at(8.2,-.3){$2\times(8+6)=28$ weights};\node[lab,text=two]at(8.2,1.95){2 signals};
+ \draw[line width=.6pt,-{Computer Modern Rightarrow}](3.9,4.5)--(5.1,4.5);
+ \foreach \k/\y in {1/3.6,2/5.4}{\foreach \i in {1,...,8}\draw[one,line width=.4pt](6.2,\i)--(8.2,\y);\foreach \j in {1,...,6}\draw[one,line width=.4pt](8.2,\y)--(10.2,\j+1);}
+ \foreach \i in {1,...,8}\node[pt]at(6.2,\i){};\foreach \j in {1,...,6}\node[pt]at(10.2,\j+1){};\foreach \y in {3.6,5.4}\node[pt=two,minimum size=6pt]at(8.2,\y){};
+ \node at(1.4,9){One layer};\node at(8.2,9){Two thin layers};
+ \node[lab]at(1.4,-.1){$8\times6=48$ weights};\node[lab]at(8.2,-.1){$2\times(8+6)=28$ weights};\node[lab,text=two]at(8.2,2.1){2 signals};
 \end{tikzpicture}\end{document}

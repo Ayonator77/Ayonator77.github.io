@@ -150,9 +150,9 @@ svg text { font: 400 17px "STIX Two Text", serif; fill: var(--soft); }
 svg .s { font-weight: 600; fill: var(--link); }
 .noise { fill: light-dark(#cfd4de, #434956); }
 .sig { fill: var(--link); }
-.curve { fill: none; stroke: var(--ink); stroke-width: 2; }
-.edge { stroke: var(--ink); stroke-dasharray: 3 4; }
-.axis { stroke: var(--ink); }
+.curve { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.edge { stroke: var(--ink); stroke-width: .8; stroke-dasharray: 4 3; }
+.axis { stroke: var(--soft); stroke-width: .8; }
 
 /* Research */
 .light { --muted: var(--soft); --line: var(--rule); --strong: var(--ink); }

@@ -1,10 +1,14 @@
 \def\pgfsysdriver{pgfsys-dvisvgm.def}\usepackage{tikz,amsmath}\usepackage{stix2}
-\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usetikzlibrary{arrows.meta,calc}
 \ifdefined\dark
- \definecolor{ink}{HTML}{F1F2F4}\definecolor{soft}{HTML}{B4BAC6}\definecolor{rule}{HTML}{3A3F4A}\definecolor{one}{HTML}{4F8BF0}\definecolor{two}{HTML}{D97A22}\definecolor{bg}{HTML}{101114}
+ \definecolor{ink}{HTML}{F1F2F4}\definecolor{soft}{HTML}{B4BAC6}\definecolor{rule}{HTML}{434955}\definecolor{one}{HTML}{6A9DF4}\definecolor{two}{HTML}{E08A38}\definecolor{bg}{HTML}{101114}
 \else
- \definecolor{ink}{HTML}{14161C}\definecolor{soft}{HTML}{4D5360}\definecolor{rule}{HTML}{CDD2DB}\definecolor{one}{HTML}{0B4FD6}\definecolor{two}{HTML}{D9660A}\definecolor{bg}{HTML}{FFFFFF}
+ \definecolor{ink}{HTML}{14161C}\definecolor{soft}{HTML}{4D5360}\definecolor{rule}{HTML}{C3C8D2}\definecolor{one}{HTML}{0B4FD6}\definecolor{two}{HTML}{C75B06}\definecolor{bg}{HTML}{FFFFFF}
 \fi
 \color{ink}
-\tikzset{every picture/.style={line cap=round,line join=round,ink},grid/.style={rule,line width=.6pt},pt/.style={circle,fill=#1,inner sep=0pt,minimum size=6.5pt},pt/.default=ink,
- closed/.pic={\draw[ink,line width=2.2pt](-.13,-.13)--(.13,.13)(-.13,.13)--(.13,-.13);},lab/.style={font=\normalsize,text=soft,align=center}}
+% Line weights: hair for grids and axes, line for data, band for the pale highlight under a route or curve.
+\tikzset{every picture/.style={line cap=round,line join=round,ink},
+ hair/.style={line width=.4pt},grid/.style={rule,hair},line/.style={line width=.8pt},band/.style={line width=4.5pt,opacity=.16},
+ axis/.style={soft,hair,-{Computer Modern Rightarrow[length=3.5pt]}},guide/.style={soft,hair,dash pattern=on 3pt off 2.5pt},
+ pt/.style={circle,draw=ink,line width=.4pt,fill=#1,inner sep=0pt,minimum size=4.6pt},pt/.default=ink,
+ closed/.pic={\draw[ink,line width=1pt](-.11,-.11)--(.11,.11)(-.11,.11)--(.11,-.11);},lab/.style={font=\normalsize,text=soft,align=center}}

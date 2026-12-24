@@ -1,12 +1,12 @@
 \documentclass[dvisvgm,12pt,border=2pt]{standalone}\input{style}\begin{document}
-\begin{tikzpicture}[scale=.66]
+\begin{tikzpicture}[scale=.74]
  \foreach \dx/\bx/\by/\p/\q/\r/\s/\t in {0/4/4/1/1/7/7/{Closure at $(4,4)$},10.2/3/5/1/0/8/7/{Closure at $(3,5)$}}{
  \begin{scope}[shift={(\dx,0)}]
-  \draw[grid](0,0)grid(8,8);\draw[soft,line width=1pt,dash pattern=on 4pt off 3pt](-.4,8.4)--(8.4,-.4);
-  \foreach \a/\b in {1/0,0/1,1/1,8/7,7/8,7/7}{\draw[soft,line width=1pt,fill=bg](\a,\b)circle(.17);}
-  \node[lab,rotate=-45,fill=bg,inner sep=1.5pt]at(6.62,2.62){$x+y=8$};\node[lab,below]at(0,-.15){Start};\node[lab,above]at(8,8.15){End};
-  \node[pt]at(0,0){};\node[pt]at(8,8){};\pic at(\bx,\by){closed};
-  \node[pt=two,minimum size=9pt]at(\p,\q){};\node[pt=two,minimum size=9pt]at(\r,\s){};
-  \node[font=\bfseries]at(4,9.7){\t};\node[lab]at(4,-1.7){Busiest: $(\p,\q)$ and $(\r,\s)$};
+  \draw[grid](0,0)grid(8,8);\draw[one,band](0,8)--(8,0);\draw[one,hair](-.4,8.4)--(8.4,-.4);
+  \foreach \a/\b in {1/0,0/1,1/1,8/7,7/8,7/7}\node[pt=bg]at(\a,\b){};
+  \node[lab,rotate=-45,text=one]at(6.38,2.38){$x+y=8$};\node[lab,below]at(0,-.12){Start};\node[lab,above]at(8,8.12){End};
+  \node[pt]at(0,0){};\node[pt]at(8,8){};\node[circle,fill=bg,inner sep=0pt,minimum size=9pt]at(\bx,\by){};\pic at(\bx,\by){closed};
+  \node[pt=two,minimum size=6pt]at(\p,\q){};\node[pt=two,minimum size=6pt]at(\r,\s){};
+  \node at(4,9.5){\t};\node[lab]at(4,-1.5){Busiest: $(\p,\q)$ and $(\r,\s)$};
  \end{scope}}
 \end{tikzpicture}\end{document}
