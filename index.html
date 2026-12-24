@@ -3,236 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayodeji Odetola</title>
-<meta name="description" content="Game engines, GPU simulation and machine learning projects by Ayodeji Odetola.">
+<title>Ayodeji Odetola | Game engine, graphics, and machine learning developer</title>
+<meta name="description" content="Ayodeji Odetola builds C++ game engines, GPU simulations, and PyTorch models. See projects, screenshots, and code.">
+<link rel="canonical" href="https://ayonator77.github.io/">
 <meta property="og:title" content="Ayodeji Odetola">
-<meta property="og:description" content="Game engines, GPU simulation and machine learning projects.">
+<meta property="og:description" content="Game engine, graphics, and machine learning developer.">
 <meta property="og:image" content="https://ayonator77.github.io/images/og.jpg">
 <meta property="og:url" content="https://ayonator77.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d63a1e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b4fd6'/%3E%3Cpath d='M5 12c5-6 9 2 14-3s8 1 9 3c1 6-4 5-8 9s-9 3-12-1-4-5-3-8z' fill='%2356c96a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
-<style>
-:root{--ink:#17110f;--soft:#5d5350;--lava:#c9341a;--cave:#1c0f0b;--cave-soft:#d3bbae;--rule:#ddd6d3;--gutter:max(5vw,20px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%;height:auto}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-h1,h2{font-stretch:118%;font-weight:650;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(38px,5vw,68px)}
-h2{font-size:clamp(32px,3.5vw,50px)}
-h3{font-size:21px;font-weight:620;line-height:1.25}
-a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #2f7bff;outline-offset:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:2}
-
-header,.pad{padding-inline:var(--gutter)}
-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 26px;padding-top:14px}
-nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
-.intro{display:grid;grid-template-columns:auto minmax(0,30em);justify-content:space-between;align-items:end;gap:18px 48px;padding:clamp(20px,3.5vw,48px) 0 clamp(28px,3vw,44px)}
-.intro p{font-size:19px;line-height:1.45}
-
-.dark{color:#fff}
-.groggl{background:var(--cave)}
-.planet{background:#0d0d0e}
-.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.lead.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.lead>img{width:100%;height:100%;min-height:min(72vh,680px);object-fit:cover}
-.copy{padding:clamp(32px,4.5vw,72px) var(--gutter);display:flex;flex-direction:column;justify-content:center;gap:20px}
-.copy .sum{font-size:20px;line-height:1.42}
-.copy p{max-width:36em}
-.dim{color:var(--cave-soft)}.planet .dim{color:#b9bcc4}
-.src{display:flex;flex-wrap:wrap;gap:6px 24px}
-.src a{padding:10px 0;font-weight:600}
-
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:clamp(28px,3.5vw,48px)}
-.facts dt{font-size:16px;line-height:1.4;color:var(--cave-soft);max-width:19em}
-.facts dd{font-size:clamp(34px,4.4vw,62px);font-weight:600;font-stretch:118%;line-height:1;letter-spacing:-.02em;margin-bottom:8px}
-.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-
-.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px;padding-bottom:clamp(44px,6vw,88px)}
-.shots figure{grid-column:span 2}.shots .big{grid-column:span 6}
-.shots a{display:block;overflow:hidden}
-.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.shots .big img{aspect-ratio:2200/1300}
-.shots a:hover img{transform:scale(1.025)}
-figcaption{font-size:15px;line-height:1.45;margin-top:10px;color:var(--cave-soft);max-width:44em}
-figcaption b{color:#fff;font-weight:600}
-
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding-block:clamp(28px,3.5vw,52px)}
-.steps li{border-top:4px solid #2f7bff;padding-top:14px;font-size:15.5px;line-height:1.45;color:#b9bcc4}
-.steps li:last-child{border-color:#5df06a}
-.steps b{display:block;color:#fff;font-size:19px;font-weight:620;margin-bottom:4px}
-.proof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:24px 36px;align-items:center;padding-bottom:clamp(44px,6vw,88px)}
-.proof img{width:100%}
-.proof h3{margin-bottom:10px}
-
-.light{padding-block:clamp(52px,7vw,104px)}
-.light>h2{margin-bottom:clamp(28px,3.5vw,52px)}
-.ml{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px clamp(36px,6vw,96px)}
-.ml p,.rows p{color:var(--soft)}
-.ml article{display:grid;gap:10px;align-content:start}
-.ml .list{display:grid;gap:32px;align-content:space-between}
-.ml .list article{border-top:1px solid var(--rule);padding-top:20px}
-.ml figure{margin-bottom:10px}
-.ml figcaption,.note{font-size:15px;color:var(--soft)}
-.go{font-weight:600;color:var(--lava);justify-self:start;padding:6px 0}
-svg text{font:500 15px Archivo,Arial,sans-serif;fill:var(--soft)}svg .s{fill:var(--lava);font-weight:650}
-.noise{fill:#d9cfcb}.sig{fill:var(--lava)}.curve{fill:none;stroke:var(--ink);stroke-width:2}.edge{stroke:var(--ink);stroke-dasharray:3 4}.axis{stroke:var(--ink)}
-
-.now{background:var(--lava);color:#fff}
-.now .rows p{color:#fff}
-.now .rows li{border-color:#ffffff73}
-.rows li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:8px 36px;border-top:1px solid var(--rule);padding:22px 0;align-items:start}
-.rows a{font-weight:600}
-.rows .t{font-size:21px;line-height:1.25}
-.end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;align-items:end;border-top:1px solid var(--rule)}
-.end p{font-size:20px;line-height:1.45;max-width:32em;margin-top:18px}
-.end ul{display:grid;font-size:20px}
-.end li{border-top:1px solid var(--rule)}.end li:last-child{border-bottom:1px solid var(--rule)}
-.end li a{display:block;padding:15px 0;font-weight:600;text-decoration:none}.end li a:hover{color:var(--lava)}
-
-@media(max-width:900px){
- .intro,.lead,.lead.flip,.ml,.end{grid-template-columns:minmax(0,1fr)}
- .lead>img{min-height:0;height:auto;aspect-ratio:4/3;order:-1}
- .shots figure{grid-column:span 3}.shots figure:last-child{grid-column:span 6}
- .steps{gap:14px}.steps li{font-size:15px}
- .proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof div{grid-column:1/-1;order:-1}
- .rows li{grid-template-columns:minmax(0,1fr) auto}.rows li p{grid-column:1/-1;grid-row:2}
-}
-@media(max-width:560px){
- nav{justify-content:flex-start}
- .shots figure,.shots figure:last-child{grid-column:1/-1}
- .facts,.steps,.proof{grid-template-columns:minmax(0,1fr)}
- .facts dd{font-size:44px}
- svg text{font-size:24px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shots img{transition:none}.shots a:hover img{transform:none}}
-</style>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#groggl">Skip to projects</a>
-<header>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="bar pad">
+  <a href="#top">Ayodeji Odetola</a>
   <nav aria-label="Main">
-    <a href="#groggl">Engine</a><a href="#planet">Simulation</a><a href="#ml">Machine learning</a><a href="#now">In progress</a><a href="https://github.com/Ayonator77">GitHub</a>
+    <a href="#projects">Projects</a>
+    <a href="#ml">Machine learning</a>
+    <a href="#progress">In progress</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <div class="intro">
-    <h1>Ayodeji Odetola</h1>
-    <p>I build game engines, GPU simulations and machine learning models. My background is in computational mathematics, and I like working close to the hardware.</p>
-  </div>
 </header>
 
-<main>
-<section class="groggl dark" id="groggl">
+<main id="top">
+<section class="intro pad">
+  <div>
+    <h1>Ayodeji Odetola</h1>
+    <p class="role">Game engine, graphics, and machine learning developer</p>
+    <p class="about">I write game engines and GPU simulations in C++, and machine learning models in PyTorch. My largest project is a 2D engine and level editor with 1,060 automated tests. I'm available for freelance work.</p>
+    <div class="actions">
+      <a class="button main" href="#projects">View projects</a>
+      <a class="button" href="https://github.com/Ayonator77">GitHub profile</a>
+    </div>
+  </div>
+  <div class="planet-demo">
+    <div class="globe">
+      <img src="images/planet-terrain.webp" width="780" height="600" alt="A green planet with ridged mountains">
+      <canvas tabindex="0" role="img" aria-label="Rotating planet with green mountains and blue seas. Use the arrow keys to turn it."></canvas>
+    </div>
+    <div class="controls">
+      <button class="button" id="new-planet" type="button">New planet</button>
+      <label for="sea">Sea level <input id="sea" type="range" min="0" max="140" value="60"></label>
+      <span>Seed <b id="seed">42</b></span>
+    </div>
+    <p>Drag to turn it. This planet uses the terrain method from my <a href="#planet">Planetary Fluid Simulator</a>.</p>
+  </div>
+</section>
+
+<section class="pad" aria-label="Skills">
+  <dl class="skills">
+    <div><dt>Languages</dt><dd>C++, Python, Odin, GLSL</dd></div>
+    <div><dt>Graphics</dt><dd>OpenGL 4.6, compute shaders, Direct3D 11, SDL, Dear ImGui</dd></div>
+    <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, Hugging Face Transformers, pandas</dd></div>
+    <div><dt>Tools</dt><dd>CMake, vcpkg, GoogleTest, Git, RAD Debugger, Jupyter</dd></div>
+  </dl>
+</section>
+
+<section class="cave dark" id="projects">
   <div class="lead">
     <div class="copy">
       <h2>GrogGL Engine Core</h2>
-      <p class="sum">A 2D game engine and level editor in C++17 and OpenGL 4.6, built alongside <i>Metal of Heaven</i>, a metroidvania.</p>
-      <p class="dim">You build a room in the editor, tune it while it runs, play it in place, and ship the same data to the standalone game. The engine and editor know nothing about the game at compile time. They learn its components at startup from a registry, and the build fails if that boundary is crossed.</p>
-      <p class="dim">The source is private. Character art, environment art and some of the dialogue are by a collaborator.</p>
+      <p class="sum">A 2D game engine and level editor. I'm building it alongside <i>Metal of Heaven</i>, an action platformer set in ancient Egypt.</p>
+      <ul class="did">
+        <li>Split the engine, editor, and game into separate libraries. The build fails if engine code includes game code.</li>
+        <li>Built an editor that plays the game in place, then restores the scene when you stop.</li>
+        <li>Wrote a renderer with normal-mapped lighting, wall shadows, fog, and bloom.</li>
+        <li>Added a recorder that replays a play session frame by frame.</li>
+      </ul>
+      <dl class="meta">
+        <dt>Built with</dt><dd>C++17, OpenGL 4.6, SDL3, EnTT, Dear ImGui, CMake</dd>
+        <dt>My role</dt><dd>All programming. A collaborator makes the art and writes some of the dialogue.</dd>
+        <dt>Code</dt><dd>Private repository</dd>
+      </dl>
     </div>
-    <img src="images/groggl-wheels.webp" width="1520" height="1050" fetchpriority="high" alt="Metal of Heaven: Grog rides a gondola on a giant wheel over a glowing lava lake, lit by a hanging lantern">
+    <img src="images/groggl-home-cave.webp" width="1200" height="750" alt="Grog attacks a boar beside a stone lamp in the home cave">
   </div>
   <div class="pad">
     <dl class="facts">
-      <div><dt>automated tests, including a real puzzle room played from start to finish</dt><dd>1,060</dd></div>
-      <div><dt>fixed simulation clock, so jumps and timers match on every machine</dt><dd>120 Hz</dd></div>
-      <div><dt>point lights over normal-mapped layers, with shadows cast in depth</dt><dd>16</dd></div>
+      <div><dt>automated tests, including one that plays a full puzzle room</dt><dd>1,060</dd></div>
+      <div><dt>fixed simulation rate, so gameplay is the same on every computer</dt><dd>120 Hz</dd></div>
+      <div><dt>point lights on screen at once, over normal-mapped layers</dt><dd>16</dd></div>
     </dl>
     <div class="shots">
-      <figure class="big"><a href="images/groggl-editor.webp"><img src="images/groggl-editor.webp" width="2000" height="1182" loading="lazy" alt="The GrogGL editor with a circuit puzzle wheel selected, the entity list on the left and the inspector on the right"></a><figcaption><b>The editor.</b> Scene tabs with their own undo history, prefabs, collider drawing, an animation editor, and a world map that checks that every door leads somewhere safe.</figcaption></figure>
-      <figure><a href="images/groggl-fog.webp"><img src="images/groggl-fog.webp" width="1200" height="675" loading="lazy" alt="Fog pooling around Grog in front of a circuit puzzle"></a><figcaption><b>Ground fog</b> is a small fluid simulation. It settles in low ground, and a heavy landing pushes it away.</figcaption></figure>
-      <figure><a href="images/groggl-shadows.webp"><img src="images/groggl-shadows.webp" width="1200" height="675" loading="lazy" alt="Two lanterns casting soft shadows of a ramp, rectangle, hexagon and circle onto a cave wall"></a><figcaption><b>Wall shadows</b> are cast in depth from where each light sits, and lights can follow a character.</figcaption></figure>
-      <figure><a href="images/groggl-combat.webp"><img src="images/groggl-combat.webp" width="1200" height="675" loading="lazy" alt="Grog hits a charging boar with a spear in a torch-lit cave"></a><figcaption><b>Combat</b> has per-weapon combos, reach and knockback, with hitstop, camera shake and rumble.</figcaption></figure>
+      <figure class="wide"><a class="shot" href="images/groggl-animation-editor.webp"><img src="images/groggl-animation-editor.webp" width="1920" height="1130" loading="lazy" alt="Animation Editor with a list of states, a large preview of Grog running with a spear, and a strip of 16 frames"></a><figcaption><b>Animation Editor.</b> Set the sprite sheets, frame rate, and playback for each state. Each weapon has its own set.</figcaption></figure>
+      <figure class="wide"><a class="shot" href="images/groggl-recorder.webp"><img src="images/groggl-recorder.webp" width="1920" height="1130" loading="lazy" alt="The editor paused on a recorded frame, with a timeline of input, movement, animation, and combat"></a><figcaption><b>Gameplay Recorder.</b> Record a play session, move to any frame, and take control from there. Saved recordings also run as tests.</figcaption></figure>
+      <figure><a class="shot" href="images/groggl-mountain.webp"><img src="images/groggl-mountain.webp" width="1440" height="810" loading="lazy" alt="Grog stands in ground fog in a mountain cave that opens to blue sky"></a><figcaption><b>Mountain.</b> The ground fog is a fluid simulation. It settles in low areas and moves when Grog lands.</figcaption></figure>
+      <figure><a class="shot" href="images/groggl-village.webp"><img src="images/groggl-village.webp" width="1440" height="810" loading="lazy" alt="Grog and the village chief stand outside a large thatched house"></a><figcaption><b>Village.</b> Conversations are graphs of lines, choices, and conditions, written in the editor.</figcaption></figure>
+      <figure><a class="shot" href="images/groggl-smash-gallery.webp"><img src="images/groggl-smash-gallery.webp" width="1440" height="810" loading="lazy" alt="Grog stands on a wooden frame with five hanging pots in a lantern-lit cave"></a><figcaption><b>Smash Gallery.</b> Lanterns cast shadows on the wall behind each solid object.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="planet dark" id="planet">
+<section class="space dark" id="planet">
   <div class="lead flip">
-    <img src="images/planet-fluid.webp" width="1076" height="1010" loading="lazy" alt="A green procedurally generated planet with blue simulated water pooled in its valleys">
+    <img src="images/planet-fluid.webp" width="1076" height="1010" loading="lazy" alt="A green planet with blue simulated water in its valleys">
     <div class="copy">
       <h2>Planetary Fluid Simulator</h2>
-      <p class="sum">Water that flows over procedurally generated planets, simulated on the GPU in real time. C++20 and OpenGL 4.6 compute shaders.</p>
-      <p class="dim">The terrain is ridged noise on a subdivided icosahedron. The fluid shader evaluates the same noise function, so particles run down the real mountains and collect in the valleys. The picture shows 32,768 particles at 77 frames per second.</p>
-      <p class="src"><a href="https://github.com/Ayonator77/planetary-fluid-simulator">Source on GitHub</a></p>
+      <p class="sum">A GPU simulation of water on generated planets. The screenshot shows 32,768 particles at 77 frames per second.</p>
+      <ul class="did">
+        <li>Wrote the fluid solver as five compute shaders.</li>
+        <li>Replaced a search of every particle pair with a spatial grid, so each particle checks only nearby cells.</li>
+        <li>Used the same noise function for the terrain and the collisions, so water follows the mountains.</li>
+        <li>Drew the particles as a continuous, lit water surface.</li>
+      </ul>
+      <dl class="meta">
+        <dt>Built with</dt><dd>C++20, OpenGL 4.6, GLSL, SDL2, Dear ImGui, GoogleTest</dd>
+        <dt>Code</dt><dd><a href="https://github.com/Ayonator77/planetary-fluid-simulator">planetary-fluid-simulator on GitHub</a></dd>
+      </dl>
     </div>
   </div>
   <div class="pad">
-    <ol class="steps">
-      <li><b>Hash</b>Each particle is assigned to a grid cell.</li>
-      <li><b>Sort</b>A bitonic sort groups particles by cell.</li>
-      <li><b>Offsets</b>A table records where each cell starts.</li>
-      <li><b>Density</b>27 nearby cells give density and pressure.</li>
-      <li><b>Forces</b>Pressure, viscosity, gravity and terrain contact move the water.</li>
+    <ol class="steps" aria-label="The five compute shaders, in order">
+      <li><b>Hash</b>Assigns each particle to a grid cell.</li>
+      <li><b>Sort</b>Groups the particles by cell.</li>
+      <li><b>Offsets</b>Records where each cell starts.</li>
+      <li><b>Density</b>Calculates density and pressure from 27 nearby cells.</li>
+      <li><b>Forces</b>Applies pressure, viscosity, gravity, and terrain contact.</li>
     </ol>
     <div class="proof">
-      <img src="images/planet-terrain.webp" width="780" height="600" loading="lazy" alt="Close view of the planet's ridged terrain without water">
-      <img src="images/planet-validation.webp" width="415" height="380" loading="lazy" alt="Validation panel with two passing checks and a plot of pressure falling with distance from the planet's core">
-      <div><h3>Checked against physics</h3><p class="dim">Settled water should be nearly still, with pressure rising toward the planet's core. A panel in the app measures both and plots every particle.</p></div>
+      <a class="shot" href="images/planet-validation.webp"><img style="aspect-ratio:415/380" src="images/planet-validation.webp" width="415" height="380" loading="lazy" alt="Validation panel with two passing checks and a plot of pressure against distance from the core"></a>
+      <div><h3>Built-in physics checks</h3><p>Settled water is almost still, and its pressure increases toward the planet's core. The app measures both, reports a pass or fail, and plots the pressure of every particle.</p></div>
     </div>
   </div>
 </section>
 
-<section class="light pad" id="ml">
+<section class="section pad" id="ml">
   <h2>Machine learning</h2>
   <div class="ml">
     <article>
       <figure><svg viewBox="0 0 620 250" role="img" aria-label="Histogram of eigenvalues. Most fall in a hump that matches the Marchenko-Pastur curve; three separate eigenvalues sit to the right of its edge.">
 <g class="noise"><rect x="25.9" y="114.4" width="4.9" height="90.6"/><rect x="31.9" y="54.0" width="4.9" height="151.0"/><rect x="37.8" y="64.1" width="4.9" height="140.9"/><rect x="43.7" y="66.6" width="4.9" height="138.4"/><rect x="49.7" y="84.2" width="4.9" height="120.8"/><rect x="55.6" y="86.7" width="4.9" height="118.3"/><rect x="61.6" y="101.8" width="4.9" height="103.2"/><rect x="67.5" y="101.8" width="4.9" height="103.2"/><rect x="73.4" y="109.4" width="4.9" height="95.6"/><rect x="79.4" y="114.4" width="4.9" height="90.6"/><rect x="85.3" y="122.0" width="4.9" height="83.0"/><rect x="91.2" y="127.0" width="4.9" height="78.0"/><rect x="97.2" y="124.5" width="4.9" height="80.5"/><rect x="103.1" y="134.5" width="4.9" height="70.5"/><rect x="109.1" y="139.6" width="4.9" height="65.4"/><rect x="115.0" y="134.5" width="4.9" height="70.5"/><rect x="120.9" y="144.6" width="4.9" height="60.4"/><rect x="126.9" y="147.1" width="4.9" height="57.9"/><rect x="132.8" y="152.2" width="4.9" height="52.8"/><rect x="138.7" y="144.6" width="4.9" height="60.4"/><rect x="144.7" y="152.2" width="4.9" height="52.8"/><rect x="150.6" y="154.7" width="4.9" height="50.3"/><rect x="156.5" y="159.7" width="4.9" height="45.3"/><rect x="162.5" y="157.2" width="4.9" height="47.8"/><rect x="168.4" y="162.2" width="4.9" height="42.8"/><rect x="174.4" y="164.7" width="4.9" height="40.3"/><rect x="180.3" y="162.2" width="4.9" height="42.8"/><rect x="186.2" y="167.3" width="4.9" height="37.7"/><rect x="192.2" y="172.3" width="4.9" height="32.7"/><rect x="198.1" y="169.8" width="4.9" height="35.2"/><rect x="204.0" y="172.3" width="4.9" height="32.7"/><rect x="210.0" y="174.8" width="4.9" height="30.2"/><rect x="215.9" y="174.8" width="4.9" height="30.2"/><rect x="221.9" y="179.8" width="4.9" height="25.2"/><rect x="227.8" y="182.4" width="4.9" height="22.6"/><rect x="233.7" y="184.9" width="4.9" height="20.1"/><rect x="239.7" y="182.4" width="4.9" height="22.6"/><rect x="245.6" y="187.4" width="4.9" height="17.6"/><rect x="251.5" y="187.4" width="4.9" height="17.6"/><rect x="257.5" y="192.4" width="4.9" height="12.6"/><rect x="263.4" y="194.9" width="4.9" height="10.1"/><rect x="269.3" y="200.0" width="4.9" height="5.0"/><rect x="275.3" y="202.5" width="4.9" height="2.5"/></g><path class="curve" d="M27.5 205.0L29.3 83.1L31.1 60.9L32.9 53.5L34.7 51.9L36.5 53.0L38.3 55.4L40.1 58.3L41.8 61.6L43.6 64.9L45.4 68.3L47.2 71.6L49.0 74.7L50.8 77.8L52.6 80.7L54.4 83.6L56.1 86.3L57.9 88.8L59.7 91.3L61.5 93.7L63.3 96.0L65.1 98.2L66.9 100.3L68.7 102.3L70.5 104.2L72.2 106.1L74.0 107.9L75.8 109.7L77.6 111.4L79.4 113.0L81.2 114.6L83.0 116.1L84.8 117.6L86.5 119.0L88.3 120.4L90.1 121.7L91.9 123.1L93.7 124.3L95.5 125.6L97.3 126.8L99.1 128.0L100.9 129.1L102.6 130.3L104.4 131.4L106.2 132.4L108.0 133.5L109.8 134.5L111.6 135.5L113.4 136.5L115.2 137.5L116.9 138.4L118.7 139.3L120.5 140.3L122.3 141.1L124.1 142.0L125.9 142.9L127.7 143.7L129.5 144.6L131.3 145.4L133.0 146.2L134.8 147.0L136.6 147.8L138.4 148.5L140.2 149.3L142.0 150.0L143.8 150.8L145.6 151.5L147.3 152.2L149.1 152.9L150.9 153.6L152.7 154.3L154.5 155.0L156.3 155.7L158.1 156.4L159.9 157.0L161.7 157.7L163.4 158.3L165.2 159.0L167.0 159.6L168.8 160.2L170.6 160.9L172.4 161.5L174.2 162.1L176.0 162.7L177.7 163.3L179.5 163.9L181.3 164.5L183.1 165.1L184.9 165.7L186.7 166.3L188.5 166.9L190.3 167.4L192.1 168.0L193.8 168.6L195.6 169.2L197.4 169.7L199.2 170.3L201.0 170.9L202.8 171.4L204.6 172.0L206.4 172.6L208.1 173.1L209.9 173.7L211.7 174.3L213.5 174.8L215.3 175.4L217.1 176.0L218.9 176.5L220.7 177.1L222.5 177.7L224.2 178.2L226.0 178.8L227.8 179.4L229.6 180.0L231.4 180.6L233.2 181.2L235.0 181.7L236.8 182.4L238.5 183.0L240.3 183.6L242.1 184.2L243.9 184.8L245.7 185.5L247.5 186.1L249.3 186.8L251.1 187.5L252.9 188.2L254.6 188.9L256.4 189.6L258.2 190.4L260.0 191.2L261.8 192.0L263.6 192.9L265.4 193.9L267.2 194.9L268.9 196.0L270.7 197.2L272.5 198.7L274.3 200.5L276.1 205.0"/><path class="edge" d="M276.1 40V205"/><g class="sig"><rect x="382.6" y="159" width="6" height="46"/><rect x="456.5" y="159" width="6" height="46"/><rect x="549.8" y="159" width="6" height="46"/></g><path class="axis" d="M20 205H600"/>
-<text x="152" y="233" text-anchor="middle">Noise: pruned</text><text class="s" x="466" y="233" text-anchor="middle">Signal: kept</text><text x="284" y="54">Marchenko–Pastur edge</text></svg><figcaption>Eigenvalues of a random matrix with three signals planted in it.</figcaption></figure>
-      <h3>Pruning networks with random matrix theory</h3>
-      <p>A PyTorch implementation of a published pruning method. Random matrix theory predicts which part of a weight matrix is noise. The method removes that part and keeps the rest. On a fully connected MNIST network, the paper reports about 97% fewer parameters with no loss of accuracy.</p>
-      <p class="note">Method: Berlyand, Sandier, Shmalo and Zhang, <i>Journal of Machine Learning</i>, 2024.</p>
+<text x="152" y="233" text-anchor="middle">Noise: pruned</text><text class="s" x="466" y="233" text-anchor="middle">Signal: kept</text><text x="284" y="54">Marchenko–Pastur edge</text></svg><figcaption>Eigenvalues of a random matrix that contains three signals.</figcaption></figure>
+      <h3>Neural network pruning</h3>
+      <p>Implements a published method that uses random matrix theory to find the noise in a trained network's weights. The method removes the noise and keeps the signal. For a fully connected network on MNIST, the paper reports about 97% fewer parameters with no loss of accuracy.</p>
+      <p>Method by Berlyand, Sandier, Shmalo, and Zhang, <i>Journal of Machine Learning</i>, 2024.</p>
+      <p class="tech">PyTorch, SciPy, CIFAR-10</p>
       <a class="go" href="https://github.com/Ayonator77/Random-Matrix">Random-Matrix on GitHub</a>
     </article>
     <div class="list">
       <article>
         <h3>Two-scale loss function</h3>
-        <p>A PyTorch implementation of a loss that focuses training on the examples a network finds hardest. The two scales are learned along with the weights. Method: Berlyand, Creese and Jabin, <i>Journal of Computational Physics</i>, 2024.</p>
+        <p>Implements a published loss function that focuses training on the examples that a network finds hardest. Method by Berlyand, Creese, and Jabin, <i>Journal of Computational Physics</i>, 2024.</p>
+        <p class="tech">PyTorch, MNIST, FashionMNIST</p>
         <a class="go" href="https://github.com/Ayonator77/Multi-Scale-Loss-">Multi-Scale-Loss on GitHub</a>
       </article>
       <article>
-        <h3>GPT-SEC</h3>
-        <p>Predicts how a stock reacts to a company's SEC filing. GPT-3.5 summarises each filing, FinBERT scores its tone, and a Transformer and an LSTM combine text with minute-level prices. The dataset covers about 700 filings from more than 70 S&amp;P 500 companies.</p>
+        <h3>Stock reactions to SEC filings</h3>
+        <p>Combines the text of a company's filing with minute-by-minute prices to classify the market reaction as buy, sell, or neutral. The dataset has about 700 filings from more than 70 companies.</p>
+        <p class="tech">PyTorch, Transformer, LSTM, FinBERT, GPT-3.5</p>
         <a class="go" href="https://github.com/Ayonator77/GPT-SEC">GPT-SEC on GitHub</a>
       </article>
       <article>
         <h3>Grocery demand forecasting</h3>
-        <p>Compares forecasting models on store sales data, with the aim of cutting food waste. The machine learning models did slightly better than the statistical baseline.</p>
+        <p>Compares models that predict store sales, with the goal of reducing food waste. The machine learning models did slightly better than the statistical baseline.</p>
+        <p class="tech">Python, time series, Kaggle Favorita dataset</p>
         <a class="go" href="https://github.com/Ayonator77/Demand-Forecasting">Demand-Forecasting on GitHub</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="now light pad" id="now">
+<section class="section pad" id="progress">
   <h2>In progress</h2>
   <ul class="rows">
-    <li><h3 class="t">Plotweaver</h3><p>A turn-based, party-driven 3D RPG on a custom engine in Odin, SDL3 and Direct3D 11. The engine foundation comes first, so there is nothing to play yet. It's an unofficial fan project based on the Plotweaver tabletop rules.</p><a href="https://github.com/Ayonator77/crpg-plotweaver">Source</a></li>
-    <li><h3 class="t">Neural Wind Tunnel</h3><p>A neural network that learns airflow around a sphere from the Navier–Stokes equations, with no simulation data. The network and its physics loss are written in PyTorch. Longer training and the C++ viewer come next.</p><a href="https://github.com/Ayonator77/Neural-Wind-Tunnel">Source</a></li>
-    <li><h3 class="t">Curvature Lab</h3><p>A real-time view of curved spacetime around massive bodies, where each term of the metric can be switched off to see what it does. Just started. Every module has a numerical test it must pass.</p><a href="https://github.com/Ayonator77/curvature-lab">Source</a></li>
+    <li><div><h3>Plotweaver</h3><p class="status">Building the engine</p></div><p>A turn-based 3D role-playing game on a custom engine, written in Odin with Direct3D 11. It's an unofficial fan project based on the Plotweaver tabletop rules.</p><a href="https://github.com/Ayonator77/crpg-plotweaver">Plotweaver code</a></li>
+    <li><div><h3>Neural Wind Tunnel</h3><p class="status">Training the model</p></div><p>A neural network that learns airflow around a sphere from the Navier–Stokes equations instead of simulation data. A C++ viewer comes next.</p><a href="https://github.com/Ayonator77/Neural-Wind-Tunnel">Wind tunnel code</a></li>
+    <li><div><h3>Curvature Lab</h3><p class="status">Setting up</p></div><p>A visualization of how mass curves space and time. You can turn off each term of the equation to see its effect.</p><a href="https://github.com/Ayonator77/curvature-lab">Curvature Lab code</a></li>
   </ul>
 </section>
 
-<section class="light pad">
+<section class="section pad">
   <h2>Smaller projects</h2>
   <ul class="rows">
-    <li><h3 class="t">Scientific Computing</h3><p>Root finding, the power method and eigenvalues of tridiagonal matrices in Python, with write-ups.</p><a href="https://github.com/Ayonator77/Scientific-Computing">Source</a></li>
-    <li><h3 class="t">Combinatorics Research</h3><p>Where should a hot dog cart go for the most foot traffic? Lattice path counting on a city grid with a blocked street.</p><a href="https://github.com/Ayonator77/Combinatorics-Research">Source</a></li>
-    <li><h3 class="t">AlphaPilot</h3><p>Finding the gate an autonomous racing drone has to fly through, using a ResNet in TensorFlow.</p><a href="https://github.com/Ayonator77/Alpha-Pilot">Source</a></li>
+    <li><h3>Scientific Computing</h3><p>Root-finding and eigenvalue methods in Python, with written explanations.</p><a href="https://github.com/Ayonator77/Scientific-Computing">Numerical methods code</a></li>
+    <li><h3>Combinatorics Research</h3><p>Finds the busiest corner on a city grid with a blocked street, by counting lattice paths.</p><a href="https://github.com/Ayonator77/Combinatorics-Research">Lattice path code</a></li>
+    <li><h3>AlphaPilot</h3><p>Finds the gates that an autonomous racing drone must fly through, with a ResNet in TensorFlow.</p><a href="https://github.com/Ayonator77/Alpha-Pilot">AlphaPilot code</a></li>
   </ul>
 </section>
 </main>
 
-<footer class="light pad end">
-  <div><h2>Get in touch</h2><p>I'm open to freelance work and collaborations in graphics, engine programming, simulation and machine learning.</p></div>
-  <ul><li><a href="https://github.com/Ayonator77">GitHub: Ayonator77</a></li><li><a href="https://twitter.com/ayodeji_odetola">X: @ayodeji_odetola</a></li></ul>
+<footer class="section pad end" id="contact">
+  <div><h2>Contact</h2><p>I'm available for freelance work in engine programming, graphics, simulation, and machine learning. Send me a message on X, or see more of my code on GitHub.</p></div>
+  <div class="actions"><a class="button main" href="https://twitter.com/ayodeji_odetola">Message on X</a><a class="button" href="https://github.com/Ayonator77">GitHub profile</a></div>
 </footer>
+
+<dialog id="viewer" aria-label="Full-size screenshot"><button type="button">Close</button><img src="data:," alt=""></dialog>
 </body>
 </html>

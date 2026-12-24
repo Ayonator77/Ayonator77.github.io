@@ -1,2 +1,20 @@
-# Ayonator77.github.io
-Portfolio website
+# ayonator77.github.io
+
+My portfolio: <https://ayonator77.github.io/>
+
+The site is plain HTML, CSS, and JavaScript. It has no build step and no framework.
+
+| File | Contents |
+|---|---|
+| `index.html` | All text and page structure |
+| `style.css` | Colors, type, and layout. The colors are at the top. |
+| `main.js` | The planet and the full-size screenshots |
+| `images/` | Screenshots in WebP format |
+
+## Edit the site
+
+1. Change the text in `index.html`.
+2. To preview, run `python -m http.server` in this folder, and then open <http://localhost:8000>.
+3. Commit and push to `main`. GitHub Pages publishes the change in about a minute.
+
+The text follows the [Google developer documentation style guide](https://developers.google.com/style): short sentences, active voice, and present tense.
