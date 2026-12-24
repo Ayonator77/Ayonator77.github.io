@@ -1,6 +1,6 @@
 # ayonator77.github.io
 
-My portfolio: <https://ayonator77.github.io/>
+My portfolio: <https://ayodejiodetola.com/>
 
 The site is plain HTML, CSS, and JavaScript. It has no build step and no framework.
 
