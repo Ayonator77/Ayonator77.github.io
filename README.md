@@ -17,4 +17,6 @@ The site is plain HTML, CSS, and JavaScript. It has no build step and no framewo
 2. To preview, run `python -m http.server` in this folder, and then open <http://localhost:8000>.
 3. Commit and push to `main`. GitHub Pages publishes the change in about a minute.
 
+Formulas use MathML, which browsers display without a library.
+
 The text follows the [Google developer documentation style guide](https://developers.google.com/style): short sentences, active voice, and present tense.

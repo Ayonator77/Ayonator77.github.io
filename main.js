@@ -258,7 +258,7 @@ for (const link of document.querySelectorAll("a.shot")) {
     event.preventDefault();
     const thumbnail = link.querySelector("img");
     const image = viewer.querySelector("img");
-    image.src = link.href;
+    image.src = thumbnail.currentSrc || link.href; // currentSrc picks the dark version in the dark theme
     image.alt = thumbnail.alt;
     viewer.showModal();
   });

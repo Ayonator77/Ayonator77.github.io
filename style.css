@@ -97,7 +97,7 @@ a:hover { text-decoration-thickness: 2px; }
 .sum { font-size: 20px; line-height: 1.42; }
 .did { display: grid; gap: 11px; color: var(--muted); }
 .did li { position: relative; padding-left: 20px; }
-.did li::before { content: ""; position: absolute; left: 0; top: .65em; width: 8px; height: 2px; background: #fff; }
+.did li::before { content: ""; position: absolute; left: 0; top: .65em; width: 8px; height: 2px; background: var(--strong, #fff); }
 .meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 16px; }
 .meta dt { font-weight: 620; }
 .meta dd { color: var(--muted); }
@@ -115,7 +115,7 @@ a:hover { text-decoration-thickness: 2px; }
 .wide .shot img { aspect-ratio: 1920 / 1130; }
 .shot:hover img { transform: scale(1.025); }
 figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted, var(--soft)); }
-figcaption b { font-weight: 620; color: #fff; }
+figcaption b { font-weight: 620; color: var(--strong, #fff); }
 
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; padding-block: clamp(30px, 3.5vw, 52px); }
 .steps li { padding-top: 14px; border-top: 4px solid #2f7bff; font-size: 15.5px; line-height: 1.45; color: var(--muted); }
@@ -143,6 +143,21 @@ svg .s { font-weight: 650; fill: var(--link); }
 .edge { stroke: var(--ink); stroke-dasharray: 3 4; }
 .axis { stroke: var(--ink); }
 
+/* Research */
+.light { --muted: var(--soft); --line: var(--rule); --strong: var(--ink); }
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(36px, 6vw, 96px); margin-bottom: clamp(36px, 4vw, 60px); }
+.study p:not(.sum) { margin-block: 16px; color: var(--soft); }
+.study .meta { margin-top: 24px; }
+.study h3 { margin-bottom: 16px; }
+.light .shots { padding-bottom: 0; }
+.light .shot { border: 1px solid var(--rule); }
+.light .shot img { aspect-ratio: 1; object-fit: contain; }
+.light .paper { background: #fff; }
+.study h3:not(:first-child) { margin-top: 32px; }
+.study .formula { overflow-x: auto; padding-block: 4px; }
+math { font-size: 1.06em; }
+.formula math { font-size: 1.15em; }
+
 .rows li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr); gap: 8px 36px; padding-block: 22px; border-top: 1px solid var(--rule); }
 .rows p { color: var(--soft); }
 .rows .status { margin-top: 4px; font-size: 15.5px; }
@@ -160,7 +175,7 @@ dialog img { max-width: 100%; max-height: calc(100vh - 80px); object-fit: contai
 dialog button { position: absolute; top: 10px; right: 16px; min-height: 44px; padding: 0 16px; border: 1.5px solid #fff; border-radius: 6px; font: inherit; font-weight: 600; color: #fff; background: none; cursor: pointer; }
 
 @media (max-width: 960px) {
-  .intro, .lead, .lead.flip, .ml, .end { grid-template-columns: minmax(0, 1fr); }
+  .intro, .lead, .lead.flip, .ml, .study, .end { grid-template-columns: minmax(0, 1fr); }
   .planet-demo { max-width: 440px; }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead > img { order: -1; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
@@ -180,6 +195,7 @@ dialog button { position: absolute; top: 10px; right: 16px; min-height: 44px; pa
   .meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .meta dd { margin-bottom: 10px; }
   svg text { font-size: 24px; }
+  .formula math { font-size: .8em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

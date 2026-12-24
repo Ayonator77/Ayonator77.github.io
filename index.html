@@ -26,7 +26,7 @@
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
     <a href="#ml">Machine learning</a>
-    <a href="#progress">In progress</a>
+    <a href="#combinatorics">Research</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -169,6 +169,44 @@
   </div>
 </section>
 
+<section class="section pad light" id="combinatorics">
+  <h2>Combinatorics research</h2>
+  <div class="study">
+    <div>
+      <p class="sum">Everyone in a city walks from one corner of a square street grid to the opposite corner by a shortest route. One intersection closes. Which other intersection gets the most foot traffic?</p>
+      <p>The answer tells a food truck where to park during a road closure. I explored the question in a Python notebook in 2020. The paper followed in 2026, with three coauthors.</p>
+      <h3>How to count the routes</h3>
+      <p>The number of routes from <math><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></math> to <math><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo stretchy="false">)</mo></math> through the point <math><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></math> is:</p>
+      <div class="formula"><math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi><mo>&#x2212;</mo><mi>a</mi><mo>&#x2212;</mo><mi>b</mi></mrow><mrow><mi>n</mi><mo>&#x2212;</mo><mi>a</mi></mrow></mfrac><mo>)</mo></mrow></math></div>
+      <p>With <math><mi>B</mi><mo>=</mo><mo stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo></math> closed, subtract the routes that use both points. When <math><mi>A</mi></math> comes before <math><mi>B</mi></math>, so <math><mi>a</mi><mo>&#x2264;</mo><mi>c</mi></math> and <math><mi>b</mi><mo>&#x2264;</mo><mi>d</mi></math>, the count is:</p>
+      <div class="formula"><math display="block"><msub><mi>f</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>&#x2212;</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>c</mi><mo>+</mo><mi>d</mi><mo>&#x2212;</mo><mi>a</mi><mo>&#x2212;</mo><mi>b</mi></mrow><mrow><mi>c</mi><mo>&#x2212;</mo><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi><mo>&#x2212;</mo><mi>c</mi><mo>&#x2212;</mo><mi>d</mi></mrow><mrow><mi>n</mi><mo>&#x2212;</mo><mi>c</mi></mrow></mfrac><mo>)</mo></mrow></math></div>
+    </div>
+    <div>
+      <h3>What the paper shows</h3>
+      <ul class="did">
+        <li>The grid has <math><mi>n</mi></math> blocks on each side. For every <math><mi>n</mi><mo>&#x2265;</mo><mn>9</mn></math>, the busiest intersection is always among the same ten points.</li>
+        <li>All ten points are within three blocks of the start or the end, wherever the closure is.</li>
+        <li>A closure on the line <math><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mi>n</mi></math> is halfway between the ends. It can move the busiest point from <math><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> to the grid's edge.</li>
+        <li>That move happens for every <math><mi>n</mi></math> from 8 to 375, and for some up to 495. The paper conjectures that it never happens again.</li>
+      </ul>
+      <dl class="meta">
+        <dt>Paper</dt><dd><a href="https://arxiv.org/abs/2609.01562"><i>Points of maximal traffic on a grid with obstruction</i></a></dd>
+        <dt>Authors</dt><dd>Juan Gil, Zhenni Liang, Ayodeji Odetola, and Michael Weiner</dd>
+        <dt>Status</dt><dd>arXiv preprint, September 2026</dd>
+        <dt>Code</dt><dd><a href="https://github.com/Ayonator77/Combinatorics-Research">Combinatorics-Research on GitHub</a></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><a class="shot" href="images/lattice-routes.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="images/lattice-routes-dark.webp"><img src="images/lattice-routes.webp" width="1200" height="1200" loading="lazy" alt="252 small staircase lines, one for each shortest route across a 5-by-5 grid"></picture></a><figcaption><b>Every route.</b> These are all 252 shortest routes for <math><mi>n</mi><mo>=</mo><mn>5</mn></math>. For <math><mi>n</mi><mo>=</mo><mn>20</mn></math> there are about 138 billion, so the project uses a formula instead of a list.</figcaption></figure>
+    <figure><a class="shot" href="images/lattice-open.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="images/lattice-open-dark.webp"><img src="images/lattice-open.webp" width="1200" height="1200" loading="lazy" alt="4-by-4 grid. The busiest intersections, at 57.14%, are one block diagonally from the start and from the end"></picture></a><figcaption><b>No closure.</b> The share of routes through each intersection for <math><mi>n</mi><mo>=</mo><mn>4</mn></math>. The busiest are <math><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> and <math><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></math>. This is the baseline that a closure changes.</figcaption></figure>
+    <figure><a class="shot" href="images/lattice-traffic.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="images/lattice-traffic-dark.webp"><img src="images/lattice-traffic.webp" width="1220" height="1050" loading="lazy" alt="3D plot of a 30-by-30 grid. Traffic is about 50% near the start and the end, and falls toward 0% away from the diagonal"></picture></a><figcaption><b>One closure.</b> Height shows the share of routes for <math><mi>n</mi><mo>=</mo><mn>30</mn></math> with <math><mo stretchy="false">(</mo><mn>10</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo></math> closed. The busiest intersection moves to <math><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math>. Traffic is highest near the two ends.</figcaption></figure>
+    <figure><a class="shot paper" href="images/paper-zones.webp"><img src="images/paper-zones.webp" width="1396" height="1148" loading="lazy" alt="Square grid with five brown dots near the start, five near the end, and shaded zones on and beside the diagonal"></a><figcaption><b>The ten points.</b> For <math><mi>n</mi><mo>&#x2265;</mo><mn>9</mn></math>, the busiest intersection is always at a brown dot. The proof treats closures in each shaded zone separately. Figure 1 in the paper.</figcaption></figure>
+    <figure><a class="shot paper" href="images/paper-proof.webp"><img src="images/paper-proof.webp" width="1500" height="768" loading="lazy" alt="Two grids. A blue route through the closed point B becomes a red route that goes around it"></a><figcaption><b>A step in the proof.</b> Each route on the left becomes a different route on the right. This shows that the first set of routes is no larger than the second. Figure 3 in the paper.</figcaption></figure>
+    <figure><a class="shot paper" href="images/paper-size-300.webp"><img src="images/paper-size-300.webp" width="1500" height="1368" loading="lazy" alt="Square map split by its falling diagonal into blue and light blue halves, with two thin gray bands along the rising diagonal"></a><figcaption><b>Every closure.</b> Each dot is a closure for <math><mi>n</mi><mo>=</mo><mn>300</mn></math>. Blue means that <math><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> is busiest, and light blue means <math><mo stretchy="false">(</mo><mn>299</mn><mo separator="true">,</mo><mn>299</mn><mo stretchy="false">)</mo></math>. Gray means a point on the grid's edge. The shape of the curved borders is an open question. Figure 7 in the paper.</figcaption></figure>
+  </div>
+</section>
+
 <section class="section pad" id="progress">
   <h2>In progress</h2>
   <ul class="rows">
@@ -182,7 +220,6 @@
   <h2>Smaller projects</h2>
   <ul class="rows">
     <li><h3>Scientific Computing</h3><p>Root-finding and eigenvalue methods in Python, with written explanations.</p><a href="https://github.com/Ayonator77/Scientific-Computing">Numerical methods code</a></li>
-    <li><h3>Combinatorics Research</h3><p>Finds the busiest corner on a city grid with a blocked street, by counting lattice paths.</p><a href="https://github.com/Ayonator77/Combinatorics-Research">Lattice path code</a></li>
     <li><h3>AlphaPilot</h3><p>Finds the gates that an autonomous racing drone must fly through, with a ResNet in TensorFlow.</p><a href="https://github.com/Ayonator77/Alpha-Pilot">AlphaPilot code</a></li>
   </ul>
 </section>
