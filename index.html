@@ -18,13 +18,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script>
-  // Set the theme before the page draws, so that it doesn't flash.
-  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
-  if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // Set the theme before the page draws, so that it doesn't flash. The page is
+  // light unless the visitor chose dark on an earlier visit.
+  document.documentElement.dataset.theme = "light";
+  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
 </script>
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#combinatorics">Skip to research</a>
@@ -57,15 +58,15 @@
   </div>
   <div class="planet-demo">
     <div class="globe">
-      <img src="images/planet-terrain.webp" width="780" height="600" alt="A green planet with ridged mountains">
-      <canvas tabindex="0" role="img" aria-label="Rotating planet with green mountains and blue seas. Use the arrow keys to turn it."></canvas>
+      <img src="images/planet-still.webp" width="1040" height="1040" alt="A planet with blue seas, green and sandy land, and snow on its mountains">
+      <canvas tabindex="0" role="img" aria-label="Rotating planet with blue seas, green and sandy land, and snow on its mountains. Use the arrow keys to turn it."></canvas>
     </div>
     <div class="controls">
       <button class="button" id="new-planet" type="button">New planet</button>
-      <label for="sea">Sea level <input id="sea" type="range" min="0" max="140" value="60"></label>
+      <label for="sea">Water <input id="sea" type="range" min="0" max="100" value="68"></label>
       <span>Seed <b id="seed">42</b></span>
     </div>
-    <p>Drag to turn it. This planet uses the terrain method from my <a href="#planet">Planetary Fluid Simulator</a>.</p>
+    <p>Drag to turn it. The terrain, land colors, and clouds come from my <a href="#planet">Planetary Fluid Simulator</a>.</p>
   </div>
 </section>
 
@@ -106,11 +107,11 @@
     </div>
   </div>
   <div class="shots">
-    <figure class="wide drawn"><a class="shot" href="images/route-count.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="images/route-count-dark.svg"><img src="images/route-count.svg" width="1251" height="677" loading="lazy" alt="6-by-6 grid. A blue route goes through A and avoids B. An orange dashed route goes through both. 378 minus 180 leaves 198 routes"></picture></a><figcaption><b>Figure 1. The count, step by step.</b> An example with <math><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> and <math><mi>B</mi><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></math> for <math><mi>n</mi><mo>=</mo><mn>6</mn></math>. Each binomial counts the routes across one part of the grid.</figcaption></figure>
-    <figure class="wide drawn"><a class="shot" href="images/busiest-shift.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="images/busiest-shift-dark.svg"><img src="images/busiest-shift.svg" width="1248" height="761" loading="lazy" alt="Two 8-by-8 grids. With (4,4) closed, the busiest points are (1,1) and (7,7). With (3,5) closed, they are (1,0) and (8,7)"></picture></a><figcaption><b>Figure 2. The move to the edge.</b> Both closures are on the line <math><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>8</mn></math>, but the busiest points differ. The open circles are the other points next to the start and the end.</figcaption></figure>
-    <figure><a class="shot" href="images/lattice-routes.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="images/lattice-routes-dark.webp"><img src="images/lattice-routes.webp" width="1200" height="1200" loading="lazy" alt="252 small staircase lines, one for each shortest route across a 5-by-5 grid"></picture></a><figcaption><b>Figure 3. Every route.</b> These are all 252 shortest routes for <math><mi>n</mi><mo>=</mo><mn>5</mn></math>. For <math><mi>n</mi><mo>=</mo><mn>20</mn></math> there are about 138 billion, so the project uses a formula instead of a list.</figcaption></figure>
-    <figure><a class="shot" href="images/lattice-open.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="images/lattice-open-dark.webp"><img src="images/lattice-open.webp" width="1200" height="1200" loading="lazy" alt="4-by-4 grid. The busiest intersections, at 57.14%, are one block diagonally from the start and from the end"></picture></a><figcaption><b>Figure 4. No closure.</b> The share of routes through each intersection for <math><mi>n</mi><mo>=</mo><mn>4</mn></math>. The busiest are <math><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> and <math><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></math>. This is the baseline that a closure changes.</figcaption></figure>
-    <figure class="clip"><a class="shot" href="images/closures.webp" data-clip="images/closures"><picture><source media="(prefers-color-scheme: dark)" srcset="images/closures-dark.webp"><img src="images/closures.webp" width="1080" height="1080" loading="lazy" alt="9-by-9 grid with (5,4) closed. Larger dots carry more routes. The busiest points, (0,1) and (8,9), are orange"></picture></a><figcaption><b>Figure 5. One closure at a time.</b> An animation for <math><mi>n</mi><mo>=</mo><mn>9</mn></math>. A larger dot means a larger share of the routes, and the busiest point is orange. The 98 possible closures lead to only ten busiest points.</figcaption></figure>
+    <figure class="wide drawn"><a class="shot" href="images/route-count.svg"><picture><source media="not all" srcset="images/route-count-dark.svg"><img src="images/route-count.svg" width="1251" height="677" loading="lazy" alt="6-by-6 grid. A blue route goes through A and avoids B. An orange dashed route goes through both. 378 minus 180 leaves 198 routes"></picture></a><figcaption><b>Figure 1. The count, step by step.</b> An example with <math><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> and <math><mi>B</mi><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></math> for <math><mi>n</mi><mo>=</mo><mn>6</mn></math>. Each binomial counts the routes across one part of the grid.</figcaption></figure>
+    <figure class="wide drawn"><a class="shot" href="images/busiest-shift.svg"><picture><source media="not all" srcset="images/busiest-shift-dark.svg"><img src="images/busiest-shift.svg" width="1248" height="761" loading="lazy" alt="Two 8-by-8 grids. With (4,4) closed, the busiest points are (1,1) and (7,7). With (3,5) closed, they are (1,0) and (8,7)"></picture></a><figcaption><b>Figure 2. The move to the edge.</b> Both closures are on the line <math><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>8</mn></math>, but the busiest points differ. The open circles are the other points next to the start and the end.</figcaption></figure>
+    <figure><a class="shot" href="images/lattice-routes.webp"><picture><source media="not all" srcset="images/lattice-routes-dark.webp"><img src="images/lattice-routes.webp" width="1200" height="1200" loading="lazy" alt="252 small staircase lines, one for each shortest route across a 5-by-5 grid"></picture></a><figcaption><b>Figure 3. Every route.</b> These are all 252 shortest routes for <math><mi>n</mi><mo>=</mo><mn>5</mn></math>. For <math><mi>n</mi><mo>=</mo><mn>20</mn></math> there are about 138 billion, so the project uses a formula instead of a list.</figcaption></figure>
+    <figure><a class="shot" href="images/lattice-open.webp"><picture><source media="not all" srcset="images/lattice-open-dark.webp"><img src="images/lattice-open.webp" width="1200" height="1200" loading="lazy" alt="4-by-4 grid. The busiest intersections, at 57.14%, are one block diagonally from the start and from the end"></picture></a><figcaption><b>Figure 4. No closure.</b> The share of routes through each intersection for <math><mi>n</mi><mo>=</mo><mn>4</mn></math>. The busiest are <math><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> and <math><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></math>. This is the baseline that a closure changes.</figcaption></figure>
+    <figure class="clip"><a class="shot" href="images/closures.webp" data-clip="images/closures"><picture><source media="not all" srcset="images/closures-dark.webp"><img src="images/closures.webp" width="1080" height="1080" loading="lazy" alt="9-by-9 grid with (5,4) closed. Larger dots carry more routes. The busiest points, (0,1) and (8,9), are orange"></picture></a><figcaption><b>Figure 5. One closure at a time.</b> An animation for <math><mi>n</mi><mo>=</mo><mn>9</mn></math>. A larger dot means a larger share of the routes, and the busiest point is orange. The 98 possible closures lead to only ten busiest points.</figcaption></figure>
     <figure><a class="shot paper" href="images/paper-zones.webp"><img src="images/paper-zones.webp" width="1396" height="1148" loading="lazy" alt="Square grid with five brown dots near the start, five near the end, and shaded zones on and beside the diagonal"></a><figcaption><b>Figure 6. The ten points.</b> For <math><mi>n</mi><mo>&#x2265;</mo><mn>9</mn></math>, the busiest intersection is always at a brown dot. The proof treats closures in each shaded zone separately. From Gil et al., Figure 1.</figcaption></figure>
     <figure><a class="shot paper" href="images/paper-proof.webp"><img src="images/paper-proof.webp" width="1500" height="768" loading="lazy" alt="Two grids. A blue route through the closed point B becomes a red route that goes around it"></a><figcaption><b>Figure 7. A step in the proof.</b> Each route on the left becomes a different route on the right. This shows that the first set of routes is no larger than the second. From Gil et al., Figure 3.</figcaption></figure>
     <figure><a class="shot paper" href="images/paper-size-300.webp"><img src="images/paper-size-300.webp" width="1500" height="1368" loading="lazy" alt="Square map split by its falling diagonal into blue and light blue halves, with two thin gray bands along the rising diagonal"></a><figcaption><b>Figure 8. Every closure.</b> Each dot is a closure for <math><mi>n</mi><mo>=</mo><mn>300</mn></math>. Blue means that <math><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></math> is busiest, and light blue means <math><mo stretchy="false">(</mo><mn>299</mn><mo separator="true">,</mo><mn>299</mn><mo stretchy="false">)</mo></math>. Gray means a point on the grid's edge. The shape of the curved borders is an open question. From Gil et al., Figure 7.</figcaption></figure>
@@ -122,13 +123,13 @@
   <p class="lede">I worked with Dr. Leonid Berlyand and Dr. Robert Creese on the mathematics of neural networks. I implemented two of their group's methods in PyTorch, and both methods now appear in published papers.</p>
   <div class="ml">
     <article>
-      <figure class="clip"><a class="shot" href="images/signals.webp" data-clip="images/signals"><picture><source media="(prefers-color-scheme: dark)" srcset="images/signals-dark.webp"><img src="images/signals.webp" width="1500" height="840" loading="lazy" alt="Histogram of eigenvalues. Most fall in a hump that matches the Marchenko-Pastur curve. Three separate eigenvalues are to the right of its edge"></picture></a><figcaption><b>Figure 9. Noise and signal.</b> An animation of a simulated example. Three signals grow stronger inside a random matrix, and their eigenvalues pass the edge <math><msub><mi>λ</mi><mo>+</mo></msub></math>. The method keeps only what is to its right.</figcaption></figure>
+      <figure class="clip"><a class="shot" href="images/signals.webp" data-clip="images/signals"><picture><source media="not all" srcset="images/signals-dark.webp"><img src="images/signals.webp" width="1500" height="840" loading="lazy" alt="Histogram of eigenvalues. Most fall in a hump that matches the Marchenko-Pastur curve. Three separate eigenvalues are to the right of its edge"></picture></a><figcaption><b>Figure 9. Noise and signal.</b> An animation of a simulated example. Three signals grow stronger inside a random matrix, and their eigenvalues pass the edge <math><msub><mi>λ</mi><mo>+</mo></msub></math>. The method keeps only what is to its right.</figcaption></figure>
       <h3>Neural network pruning</h3>
       <p>Trained networks are often larger than they need to be, which makes them slow and expensive to run. This method uses random matrix theory to find which weights are noise.</p>
       <p>For a <math><mi>p</mi><mo>×</mo><mi>n</mi></math> weight matrix <math><mi>W</mi></math> of pure noise with variance <math><msup><mi>σ</mi><mn>2</mn></msup></math>, the eigenvalues of <math><mfrac><mn>1</mn><mi>n</mi></mfrac><mi>W</mi><msup><mi>W</mi><mi>T</mi></msup></math> stay below the Marchenko–Pastur edge:</p>
       <div class="formula"><math display="block"><msub><mi>λ</mi><mo>+</mo></msub><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msqrt><mfrac><mi>p</mi><mi>n</mi></mfrac></msqrt><mo>)</mo></mrow><mn>2</mn></msup></math></div>
       <p>Eigenvalues above the edge carry what the network learned. In one test on CIFAR-10, the paper reports over 97% fewer parameters with almost no loss of accuracy.</p>
-      <figure class="drawn"><a class="shot" href="images/layer-split.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="images/layer-split-dark.svg"><img src="images/layer-split.svg" width="1070" height="643" loading="lazy" alt="A dense 8-by-6 layer with 48 weights becomes two thin layers that meet at 2 signals, with 28 weights"></picture></a><figcaption><b>Figure 10. Fewer weights, same signals.</b> A small example: a layer with two signals becomes two thin layers. Every signal still passes through.</figcaption></figure>
+      <figure class="drawn"><a class="shot" href="images/layer-split.svg"><picture><source media="not all" srcset="images/layer-split-dark.svg"><img src="images/layer-split.svg" width="1070" height="643" loading="lazy" alt="A dense 8-by-6 layer with 48 weights becomes two thin layers that meet at 2 signals, with 28 weights"></picture></a><figcaption><b>Figure 10. Fewer weights, same signals.</b> A small example: a layer with two signals becomes two thin layers. Every signal still passes through.</figcaption></figure>
       <h4>My work</h4>
       <ul class="did">
         <li>Built and trained the starting network, which has six convolutional layers and reaches about 75% test accuracy on CIFAR-10.</li>
@@ -142,13 +143,13 @@
       </dl>
     </article>
     <article>
-      <figure><a class="shot" href="images/two-scale-runs.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="images/two-scale-runs-dark.webp"><img src="images/two-scale-runs.webp" width="1500" height="840" loading="lazy" alt="Ten small line charts of test accuracy over 200 epochs. In every run, the lines for one scale and two scales both end near 90%"></picture></a><figcaption><b>Figure 11. My ten paired runs.</b> Test accuracy on FashionMNIST. Each pair starts from the same random seed, so only the loss function differs.</figcaption></figure>
+      <figure><a class="shot" href="images/two-scale-runs.webp"><picture><source media="not all" srcset="images/two-scale-runs-dark.webp"><img src="images/two-scale-runs.webp" width="1500" height="840" loading="lazy" alt="Ten small line charts of test accuracy over 200 epochs. In every run, the lines for one scale and two scales both end near 90%"></picture></a><figcaption><b>Figure 11. My ten paired runs.</b> Test accuracy on FashionMNIST. Each pair starts from the same random seed, so only the loss function differs.</figcaption></figure>
       <h3>Two-scale loss function</h3>
       <p>A standard loss function keeps rewarding a network for examples that it already gets right. This method moves the training effort to the examples that it finds hardest.</p>
       <p>The margin <math><mi>δ</mi></math> is the score of the correct class minus the best other score. The loss multiplies the scores by a scale <math><mi>R</mi></math> that depends on the margin:</p>
       <div class="formula"><math display="block"><mi>R</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><msub><mi>R</mi><mn>1</mn></msub></mtd><mtd><mrow><mtext>if&#160;</mtext><mi>δ</mi><mo>&lt;</mo><mi>η</mi></mrow></mtd></mtr><mtr><mtd><msub><mi>R</mi><mn>2</mn></msub></mtd><mtd><mrow><mtext>if&#160;</mtext><mi>δ</mi><mo>&#x2265;</mo><mi>η</mi></mrow></mtd></mtr></mtable></mrow></math></div>
       <p>The network learns both scales, and <math><msub><mi>R</mi><mn>2</mn></msub></math> starts ten times larger than <math><msub><mi>R</mi><mn>1</mn></msub></math>. On the harder CIFAR-100 dataset, the paper reports more test images that are close to correct, with similar overall accuracy.</p>
-      <figure class="clip"><a class="shot" href="images/scales.webp" data-clip="images/scales"><picture><source media="(prefers-color-scheme: dark)" srcset="images/scales-dark.webp"><img src="images/scales.webp" width="1500" height="840" loading="lazy" alt="Loss against margin for 18 examples. With two scales, the easy examples have almost no loss, and hard examples get 98% of the training effort"></picture></a><figcaption><b>Figure 12. Easy examples stop counting.</b> An animation with 18 made-up examples. Each arrow shows how strongly an example pulls on the network. The second scale grows to ten times the first, which is where training starts.</figcaption></figure>
+      <figure class="clip"><a class="shot" href="images/scales.webp" data-clip="images/scales"><picture><source media="not all" srcset="images/scales-dark.webp"><img src="images/scales.webp" width="1500" height="840" loading="lazy" alt="Loss against margin for 18 examples. With two scales, the easy examples have almost no loss, and hard examples get 98% of the training effort"></picture></a><figcaption><b>Figure 12. Easy examples stop counting.</b> An animation with 18 made-up examples. Each arrow shows how strongly an example pulls on the network. The second scale grows to ten times the first, which is where training starts.</figcaption></figure>
       <h4>My work</h4>
       <ul class="did">
         <li>Implemented the loss for three network designs and four image datasets.</li>
@@ -204,15 +205,15 @@
 
 <section class="space dark" id="planet">
   <div class="lead flip">
-    <figure class="clip"><a class="shot" href="images/planet-water.webp" data-clip="images/planet-water" data-one-theme><img src="images/planet-water.webp" width="900" height="844" loading="lazy" alt="A green planet with blue simulated water in its valleys"></a></figure>
+    <figure class="clip"><a class="shot" href="images/planet-flood.webp" data-clip="images/planet-flood" data-one-theme><img src="images/planet-flood.webp" width="900" height="844" loading="lazy" alt="A large drop of water stretches as it lands on the north pole of a dry planet"></a></figure>
     <div class="copy">
       <h2>Planetary Fluid Simulator</h2>
-      <p class="sum">A GPU simulation of water on generated planets. It runs 32,768 particles at 77 frames per second. The recording shows them hit the planet and settle in its valleys.</p>
+      <p class="sum">A GPU simulation of water on generated planets. It runs 32,768 particles at about 230 frames per second on an RTX 3080. In the recording, a drop falls on a dry planet and becomes an ocean.</p>
       <ul class="did">
         <li>Wrote the fluid solver as five compute shaders.</li>
         <li>Replaced a search of every particle pair with a spatial grid, so each particle checks only nearby cells.</li>
-        <li>Used the same noise function for the terrain and the collisions, so water follows the mountains.</li>
-        <li>Drew the particles as a continuous, lit water surface.</li>
+        <li>Used the same terrain formula for the mesh and the collisions, so water follows the mountains.</li>
+        <li>Drew the particles as one water surface that bends light, darkens with depth, and foams when it moves fast.</li>
       </ul>
       <dl class="meta">
         <dt>Built with</dt><dd>C++20, OpenGL 4.6, GLSL, SDL2, Dear ImGui, GoogleTest</dd>
@@ -228,9 +229,11 @@
       <li><b>Density</b>Calculates density and pressure from 27 nearby cells.</li>
       <li><b>Forces</b>Applies pressure, viscosity, gravity, and terrain contact.</li>
     </ol>
-    <div class="proof">
-      <a class="shot" href="images/planet-validation.webp"><img style="aspect-ratio:415/380" src="images/planet-validation.webp" width="415" height="380" loading="lazy" alt="Validation panel with two passing checks and a plot of pressure against distance from the core"></a>
-      <div><h3>Built-in physics checks</h3><p>Settled water is almost still, and its pressure increases toward the planet's core. The app measures both, reports a pass or fail, and plots the pressure of every particle.</p></div>
+    <div class="shots">
+      <figure class="wide clip"><a class="shot" href="images/planet-ring.webp" data-clip="images/planet-ring" data-one-theme><img src="images/planet-ring.webp" width="1200" height="706" loading="lazy" alt="A tilted ring of water around a dry planet with green land, sand, and snowy mountains"></a><figcaption><b>Water Ring.</b> A rotating belt of water falls inward and breaks on the mountains.</figcaption></figure>
+      <figure class="wide clip"><a class="shot" href="images/planet-collision.webp" data-clip="images/planet-collision" data-one-theme><img src="images/planet-collision.webp" width="1200" height="706" loading="lazy" alt="Two spheres of water, one on each side of a dry planet"></a><figcaption><b>Two Oceans Collide.</b> Two drops land on opposite sides and send waves toward each other.</figcaption></figure>
+      <figure class="wide"><a class="shot" href="images/planet-editor.webp"><img src="images/planet-editor.webp" width="1600" height="942" loading="lazy" alt="The editor during the Water Ring sequence, with a panel of three simulations, a timeline, and camera controls"></a><figcaption><b>Editor.</b> Play a sequence and move through it on the timeline, or change the planet, water, and lights.</figcaption></figure>
+      <figure class="wide"><a class="shot" href="images/planet-checks.webp"><img src="images/planet-checks.webp" style="object-fit: contain; background: #0d121d" width="748" height="599" loading="lazy" alt="Validation panel with two passing checks and a plot of pressure that falls as the distance from the core increases"></a><figcaption><b>Physics checks.</b> Settled water is almost still, and its pressure increases toward the core. The app measures both and reports a pass or fail.</figcaption></figure>
     </div>
   </div>
 </section>

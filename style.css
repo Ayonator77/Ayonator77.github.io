@@ -1,6 +1,6 @@
 /* light-dark(a, b): a in the light theme, b in the dark theme. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --page: light-dark(#ffffff, #101114);
   --ink: light-dark(#14161c, #f1f2f4);
   --soft: light-dark(#4d5360, #b4bac6);
@@ -14,8 +14,7 @@
   --space-soft: #bcc0ca;
   --gutter: max(5vw, 20px);
 }
-/* index.html sets data-theme. Without JavaScript, the page follows the system theme. */
-:root[data-theme="light"] { color-scheme: light; }
+/* index.html sets data-theme. Without JavaScript, the page is light. */
 :root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -129,8 +128,6 @@ figcaption b { font-weight: 600; color: var(--strong, #fff); }
 .steps li { padding-top: 14px; border-top: 4px solid #2f7bff; font-size: 17px; line-height: 1.45; color: var(--muted); }
 .steps li:last-child { border-color: #5df06a; }
 .steps b { display: block; margin-bottom: 4px; font-size: 19px; font-weight: 600; color: #fff; }
-.proof { display: grid; grid-template-columns: minmax(0, 415px) minmax(0, 32em); gap: 24px 48px; align-items: center; padding-bottom: clamp(48px, 6vw, 88px); }
-.proof p { margin-top: 10px; color: var(--muted); }
 
 /* Text sections */
 .section { padding-block: clamp(52px, 6.5vw, 96px); }
@@ -212,7 +209,7 @@ dialog button { position: absolute; top: 10px; right: 16px; min-height: 44px; pa
   .bar nav a { font-size: clamp(14px, 4.4vw, 16.5px); }
 }
 @media (max-width: 600px) {
-  .skills, .facts, .steps, .proof { grid-template-columns: minmax(0, 1fr); }
+  .skills, .facts, .steps { grid-template-columns: minmax(0, 1fr); }
   .shots figure, .shots .wide { grid-column: 1 / -1; }
   .facts dd { font-size: 44px; }
   .meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }

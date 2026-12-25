@@ -6,11 +6,14 @@
 // each screenshot links to its image file.
 
 // ---------------------------------------------------------------- 1. Planet
-// The same terrain method as Planetary Fluid Simulator: subdivide an
-// icosahedron, then push each vertex out by ridged multifractal noise.
-// Source: src/geometry/Icosahedron.cpp in that repository.
+// The planet from Planetary Fluid Simulator, with the same terrain formula and
+// colors: subdivide an icosahedron, then push each vertex out by noise.
+// Sources in that repository: src/geometry/Icosahedron.cpp for the terrain,
+// and planet.frag, sky.frag, and ssfr_debug.frag for the land, the air, and the
+// water. Here the water is a level surface, not a particle simulation.
 
-const TERRAIN = { amplitude: 0.1, frequency: 1.26, octaves: 6 };
+const TERRAIN = { amplitude: 0.078, frequency: 1.26, octaves: 6, shore: 0.054 };
+const DRY = -0.045, FLOODED = 0.105; // the water levels at the ends of the slider
 const SUBDIVISIONS = 6; // 81,920 triangles
 
 function icosphere(levels) {
@@ -101,7 +104,10 @@ function terrainHeights(directions, seed) {
       f *= 2;
       a *= 0.5;
     }
-    heights[v] = height;
+    // Broad continents shift the ridges up or down.
+    const c = frequency * 0.8;
+    const continent = simplex(x * c + ox + 11, y * c + oy + 11, z * c + oz + 11);
+    heights[v] = height * 0.72 + amplitude * (0.16 + 0.78 * continent);
   }
   return heights;
 }
@@ -109,30 +115,153 @@ function terrainHeights(directions, seed) {
 const VERTEX_SHADER = `#version 300 es
 in vec3 position; in vec3 normal; in float height;
 uniform mat3 rotation;
-out vec3 vNormal; out vec3 vPosition; out float vHeight;
+uniform float water;
+uniform bool air;
+out vec3 vUp, vGround, vPosition;
+out float vHeight;
+out vec2 vScreen;
 void main() {
-  vec3 p = rotation * position;
-  vNormal = rotation * normal; vPosition = p; vHeight = height;
-  float depth = 5.0 - p.z;
-  gl_Position = vec4(p.xy * 3.72, (depth - 3.0) / 4.0 * depth * 2.0 - depth, depth);
+  if (air) { // one triangle that covers the canvas, behind the planet
+    vScreen = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+    gl_Position = vec4(vScreen, 0.9999, 1.0);
+    return;
+  }
+  vUp = position; vGround = normal; vHeight = height;
+  vPosition = rotation * position * (1.0 + max(height, water));
+  float depth = 5.0 - vPosition.z;
+  gl_Position = vec4(vPosition.xy * 3.72, (depth - 3.0) / 4.0 * depth * 2.0 - depth, depth);
 }`;
 
 const FRAGMENT_SHADER = `#version 300 es
 precision highp float;
-in vec3 vNormal; in vec3 vPosition; in float vHeight;
-uniform float seaLevel;
+in vec3 vUp, vGround, vPosition;
+in float vHeight;
+in vec2 vScreen;
+uniform mat3 rotation;
+uniform float water, shore, amplitude, time;
+uniform bool air;
 out vec4 color;
+
+const vec3 EYE = vec3(0.0, 0.0, 5.0);
+const vec3 LIGHT = vec3(2.9, 2.9, 3.4);
+
+float hash(vec3 p) {
+  p = fract(p * 0.1031);
+  p += dot(p, p.yxz + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  vec2 layer;
+  for (int z = 0; z < 2; z++) {
+    vec3 q = i + vec3(0, 0, z);
+    layer[z] = mix(mix(hash(q), hash(q + vec3(1, 0, 0)), f.x), mix(hash(q + vec3(0, 1, 0)), hash(q + vec3(1, 1, 0)), f.x), f.y);
+  }
+  return mix(layer.x, layer.y, f.z);
+}
+float fbm(vec3 p) { return 0.52 * noise(p) + 0.27 * noise(p * 2.13) + 0.14 * noise(p * 4.27) + 0.07 * noise(p * 8.71); }
+
+vec3 hash3(vec3 p) {
+  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+  p += dot(p, p.yxz + 33.33);
+  return fract((p.xxy + p.yxx) * p.zyx) - 0.5;
+}
+vec3 noise3(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  vec3 layers[2];
+  for (int z = 0; z < 2; z++) {
+    vec3 q = i + vec3(0, 0, z);
+    layers[z] = mix(mix(hash3(q), hash3(q + vec3(1, 0, 0)), f.x), mix(hash3(q + vec3(0, 1, 0)), hash3(q + vec3(1, 1, 0)), f.x), f.y);
+  }
+  return mix(layers[0], layers[1], f.z);
+}
+
+// Height, slope, latitude, and climate choose soil, grass, sand, rock, or snow.
+vec3 landColor(vec3 up, vec3 ground, float grain) {
+  float climate = fbm(up * 5.0);
+  float h = (vHeight - shore) / amplitude + grain * 0.15;
+  float slope = 1.0 - max(dot(up, ground), 0.0);
+  float dry = smoothstep(0.44, 0.72, climate + grain * 0.18 - abs(up.y) * 0.1);
+  vec3 land = mix(vec3(0.095, 0.29, 0.19), vec3(0.46, 0.57, 0.26), climate);
+  land = mix(land, vec3(0.68, 0.48, 0.28), dry);
+  vec3 soil = mix(vec3(0.43, 0.28, 0.17), vec3(0.77, 0.63, 0.39), climate + grain * 0.45);
+  land = mix(soil, land, smoothstep(-0.58, 0.12, h + 0.24 * grain));
+  land = mix(land, vec3(0.42, 0.405, 0.38) + grain * 0.28, smoothstep(0.28, 0.68, h + slope * 2.7 + grain * 0.33));
+  land = mix(land, vec3(0.9, 0.94, 0.96), smoothstep(0.61, 0.83, h + 0.34 * pow(abs(up.y), 4.0) + grain * 0.36 - slope * 0.7));
+  return land * (1.0 + grain * 0.68);
+}
+
+vec3 soften(vec3 c, float knee) {
+  float room = 1.0 - knee;
+  return min(c, vec3(knee)) + room * (1.0 - exp(-max(c - knee, 0.0) / room));
+}
+
 void main() {
-  vec3 n = normalize(vNormal);
-  vec3 light = normalize(vec3(0.55, 0.6, 0.75));
-  vec3 view = normalize(vec3(0.0, 0.0, 5.0) - vPosition);
-  float diffuse = max(dot(n, light), 0.0);
-  float above = vHeight - seaLevel;
-  float water = 1.0 - smoothstep(-0.0005, 0.0015, above);
-  vec3 land = mix(vec3(0.13, 0.42, 0.16), vec3(0.50, 0.86, 0.42), smoothstep(0.0, 0.14, above));
-  vec3 sea = vec3(0.04, 0.32, 0.86);
-  float shine = pow(max(dot(n, normalize(light + view)), 0.0), 60.0) * 0.5 * water;
-  color = vec4(mix(land, sea, water) * (0.16 + 1.0 * diffuse) + shine, 1.0);
+  if (air) { // a thin blue glow that follows the light
+    vec3 ray = normalize(vec3(vScreen / 3.72, -1.0));
+    vec3 tangent = EYE - ray * dot(ray, EYE);
+    float altitude = max(length(tangent) - 1.0 - max(water, 0.02), 0.0);
+    float day = smoothstep(-0.55, 0.85, dot(tangent, normalize(LIGHT)));
+    float halo = (0.36 * exp(-altitude * 26.0) + 0.16 * exp(-altitude * 10.0)) * (0.12 + day);
+    halo *= 1.0 - smoothstep(0.86, 1.0, length(vScreen));
+    color = vec4(vec3(0.22, 0.56, 1.0) * halo, halo);
+    return;
+  }
+
+  vec3 up = normalize(vUp), viewUp = rotation * up;
+  vec3 ground = normalize(vGround), viewGround = rotation * ground;
+  vec3 V = normalize(EYE - vPosition), L = LIGHT - vPosition;
+  float far = length(L);
+  L /= far;
+  vec3 energy = vec3(1.0, 0.95, 0.88) * 3.0 / (1.0 + 0.09 * far + 0.032 * far * far);
+
+  float depth = water - vHeight;
+  float pixel = fwidth(depth);
+  float wet = smoothstep(-pixel, pixel, depth);
+  vec3 ripple = vec3(0.0);
+  if (wet > 0.0) {
+    vec3 wind = vec3(0.75, 0.16, -0.38) * time;
+    vec3 swell = noise3(up * 45.0 + wind * 0.43);
+    ripple = 0.65 * swell + noise3(up * 143.0 + wind + swell);
+  }
+
+  // The land, seen through moving water where it is covered.
+  float grain = fbm((up + ripple * 0.006 * wet) * 57.0) - 0.5;
+  float day = smoothstep(-0.18, 0.16, dot(viewUp, L));
+  vec3 diffuse = vec3(0.13, 0.19, 0.28) + energy * day * (0.08 + max(dot(viewGround, L), 0.0));
+  vec3 shade = landColor(up, ground, grain) * diffuse;
+  float rim = pow(1.0 - clamp(dot(V, viewUp), 0.0, 1.0), 3.0);
+
+  if (wet > 0.0) {
+    vec3 N = normalize(viewUp + rotation * ripple * 0.12);
+    float fresnel = 0.021 + 0.979 * pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 5.0);
+    // Longer paths through the water absorb more light, red first.
+    float path = max(depth, 0.0) / max(dot(V, viewUp), 0.25);
+    float optical = min(1.7, 0.10 + path * 10.0);
+    vec3 transmission = exp(-vec3(5.6, 2.5, 1.7) * optical);
+    vec3 illumination = vec3(0.25, 0.31, 0.40) * (0.35 + 0.65 * day) + energy * day * (0.12 + 0.68 * max(dot(N, L), 0.0));
+    vec3 scatter = vec3(0.012, 0.19, 0.36) + vec3(0.015, 0.42, 0.25) * exp(-optical * 2.7);
+    vec3 R = reflect(-V, N);
+    vec3 reflection = mix(vec3(0.07, 0.18, 0.28), vec3(0.46, 0.71, 0.88), smoothstep(-0.45, 0.55, R.y)) * (0.2 + 0.8 * day);
+    float nh = max(dot(N, normalize(L + V)), 0.0);
+    vec3 sea = mix(mix(scatter * illumination, shade, transmission), reflection, fresnel);
+    sea += energy * day * (pow(nh, 620.0) * 0.8 + pow(nh, 70.0) * 0.06);
+    float surf = (1.0 - smoothstep(0.0, 0.005, depth)) * smoothstep(-0.05, 0.5, ripple.x + ripple.y);
+    sea = mix(sea, vec3(0.78, 0.96, 1.0) * illumination, 0.22 * surf);
+    shade = mix(shade, sea, wet);
+  }
+
+  // Thin, broken clouds drift around the poles.
+  float a = time * 0.008;
+  vec3 q = up;
+  q.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * q.xz;
+  q.y *= 1.7;
+  float cloud = smoothstep(0.54, 0.76, fbm(q * 9.0 + 3.5 * fbm(q * 3.2)) + 0.16 * grain) * 0.42;
+  shade = mix(shade, vec3(0.95, 0.98, 1.0) * (vec3(0.13, 0.19, 0.28) + energy * day * (0.08 + max(dot(viewUp, L), 0.0))), cloud);
+  shade += vec3(0.19, 0.48, 0.87) * (vec3(0.12, 0.18, 0.27) + energy * smoothstep(-0.4, 0.9, dot(viewUp, L))) * (rim * 0.49 + 0.025);
+  color = vec4(soften(shade, 0.68), 1.0);
 }`;
 
 function startPlanet(root) {
@@ -151,6 +280,11 @@ function startPlanet(root) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  const uniforms = {};
+  for (const name of ["rotation", "water", "shore", "amplitude", "time", "air"]) uniforms[name] = gl.getUniformLocation(program, name);
+  gl.uniform1f(uniforms.shore, TERRAIN.shore);
+  gl.uniform1f(uniforms.amplitude, TERRAIN.amplitude);
 
   const { directions, indices } = icosphere(SUBDIVISIONS);
   const buffers = {};
@@ -171,55 +305,63 @@ function startPlanet(root) {
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
   };
 
-  let heights;
-  function buildSurface() {
-    const sea = Number(seaSlider.value) / 1000;
-    const positions = new Float32Array(directions.length);
-    for (let v = 0; v < heights.length; v++) {
-      const radius = 1 + Math.max(heights[v], sea); // the sea is a flat floor
-      for (let axis = 0; axis < 3; axis++) positions[v * 3 + axis] = directions[v * 3 + axis] * radius;
-    }
-    const normals = new Float32Array(positions.length);
-    for (let i = 0; i < indices.length; i += 3) {
-      const a = indices[i] * 3, b = indices[i + 1] * 3, c = indices[i + 2] * 3;
-      const ux = positions[b] - positions[a], uy = positions[b + 1] - positions[a + 1], uz = positions[b + 2] - positions[a + 2];
-      const vx = positions[c] - positions[a], vy = positions[c + 1] - positions[a + 1], vz = positions[c + 2] - positions[a + 2];
-      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-      for (const corner of [a, b, c]) { normals[corner] += nx; normals[corner + 1] += ny; normals[corner + 2] += nz; }
-    }
-    upload("position", positions);
-    upload("normal", normals);
-    gl.uniform1f(gl.getUniformLocation(program, "seaLevel"), sea);
-    requestDraw();
-  }
+  upload("position", directions);
 
+  // The water rises from dry ground each time that a planet appears.
+  let filled = 0;
   function newPlanet(seed) {
-    heights = terrainHeights(directions, seed);
+    const heights = terrainHeights(directions, seed);
+    const normals = new Float32Array(directions.length);
+    const point = (v, axis) => directions[v * 3 + axis] * (1 + heights[v]);
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+      const ax = point(a, 0), ay = point(a, 1), az = point(a, 2);
+      const ux = point(b, 0) - ax, uy = point(b, 1) - ay, uz = point(b, 2) - az;
+      const vx = point(c, 0) - ax, vy = point(c, 1) - ay, vz = point(c, 2) - az;
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      for (const corner of [a * 3, b * 3, c * 3]) { normals[corner] += nx; normals[corner + 1] += ny; normals[corner + 2] += nz; }
+    }
     upload("height", heights);
+    upload("normal", normals);
     seedLabel.textContent = seed;
-    buildSurface();
+    filled = still.matches ? 1 : 0;
+    requestDraw();
   }
 
   // Draw only when something changes, and never while the planet is off screen.
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let yaw = 0.6, pitch = 0.35, visible = true, dragging = null, frame = 0, last = 0;
-  const rotation = gl.getUniformLocation(program, "rotation");
+  let yaw = 0.2, pitch = 0.42, visible = true, dragging = null, frame = 0, last = 0;
+  let time = 0, sharpness = 1, slow = 0;
 
   function requestDraw() { if (!frame) frame = requestAnimationFrame(draw); }
 
   function draw(now) {
     frame = 0;
-    const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+    const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2) * sharpness);
     if (canvas.width !== size) canvas.width = canvas.height = size;
     gl.viewport(0, 0, size, size);
-    const spinning = visible && !dragging && !still.matches && !document.hidden;
-    if (spinning) yaw += Math.min(now - last, 50) * 0.00012;
+    const moving = visible && !still.matches && !document.hidden;
+    const step = moving ? Math.min(now - last, 50) / 1000 : 0;
+    // Draw fewer pixels if the device can't keep up.
+    slow = moving && now - last > 36 && now - last < 400 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow > 20 && sharpness > 0.5) { sharpness *= 0.8; slow = 0; }
     last = now;
+    time += step;
+    if (!dragging) yaw += step * 0.12;
+    if (moving) filled = Math.min(1, filled + step / 3);
+    else if (still.matches) filled = 1;
+    const ease = filled * filled * (3 - 2 * filled);
+    const level = DRY + (FLOODED - DRY) * (seaSlider.value / 100) * ease;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    gl.uniformMatrix3fv(rotation, false, [cy, sp * sy, -cp * sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
+    gl.uniformMatrix3fv(uniforms.rotation, false, [cy, sp * sy, -cp * sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
+    gl.uniform1f(uniforms.water, level);
+    gl.uniform1f(uniforms.time, time);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform1i(uniforms.air, 0);
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_INT, 0);
-    if (spinning) requestDraw();
+    gl.uniform1i(uniforms.air, 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (moving) requestDraw();
   }
 
   const turn = (dx, dy) => {
@@ -238,7 +380,7 @@ function startPlanet(root) {
     const step = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15] }[e.key];
     if (step) { e.preventDefault(); turn(...step); }
   });
-  seaSlider.addEventListener("input", buildSurface);
+  seaSlider.addEventListener("input", requestDraw);
   root.querySelector("#new-planet").addEventListener("click", () => newPlanet(1 + Math.floor(Math.random() * 9999)));
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) requestDraw(); }).observe(canvas);
   new ResizeObserver(requestDraw).observe(canvas);
@@ -284,13 +426,11 @@ viewer.addEventListener("close", () => {
 });
 
 // ----------------------------------------------------------------- 3. Theme
-// A script in index.html sets the first theme. The page follows the system
-// theme until the visitor chooses the other one.
+// The page is light until the visitor chooses dark. A script in index.html
+// applies a saved choice before the page draws.
 const root = document.documentElement;
-const systemDark = matchMedia("(prefers-color-scheme: dark)");
-const systemTheme = () => (systemDark.matches ? "dark" : "light");
 const themeButton = document.querySelector(".theme");
-const darkImages = document.querySelectorAll('source[media="(prefers-color-scheme: dark)"]');
+const darkImages = document.querySelectorAll('source[srcset*="-dark"]');
 
 function setTheme(theme) {
   root.dataset.theme = theme;
@@ -305,14 +445,9 @@ themeButton.addEventListener("click", () => {
   const theme = root.dataset.theme === "dark" ? "light" : "dark";
   setTheme(theme);
   try { // storage can be blocked, and then the choice lasts until the page closes
-    if (theme === systemTheme()) localStorage.removeItem("theme");
-    else localStorage.setItem("theme", theme);
+    if (theme === "dark") localStorage.setItem("theme", theme);
+    else localStorage.removeItem("theme");
   } catch {}
-});
-systemDark.addEventListener("change", () => {
-  let saved = null;
-  try { saved = localStorage.getItem("theme"); } catch {}
-  if (!saved) setTheme(systemTheme());
 });
 setTheme(root.dataset.theme);
 
