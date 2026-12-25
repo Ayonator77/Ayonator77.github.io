@@ -11,7 +11,7 @@ The site is plain HTML, CSS, and JavaScript. It has no build step and no framewo
 | `main.js` | The planet, the full-size screenshots, the theme button, and the animations |
 | `images/` | Screenshots and diagrams |
 | `diagrams/` | TikZ sources for three of the diagrams. To rebuild them, run `build.sh`. |
-| `animations/` | Manim sources for the three research animations. To rebuild them, run `build.sh`. |
+| `animations/` | Manim sources for the four research animations. To rebuild them, run `build.sh`. |
 | `social/card.html` | The picture in link previews. To change it, save a 1200 by 630 screenshot of this page as `images/share.png`. |
 
 ## Edit the site
