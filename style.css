@@ -117,9 +117,11 @@ a:hover { text-decoration-thickness: 2px; }
 .shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; padding-bottom: clamp(48px, 6vw, 88px); }
 .shots figure { grid-column: span 2; }
 .shots .wide { grid-column: span 3; }
+.shots .full { grid-column: 1 / -1; }
 .shot { display: block; overflow: hidden; border-radius: 2px; cursor: zoom-in; }
 .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
 .wide .shot img { aspect-ratio: 1920 / 1130; }
+.full .shot img { aspect-ratio: 2 / 1; }
 .shot:hover img { transform: scale(1.025); }
 figcaption { margin-top: 10px; font-size: 16.5px; line-height: 1.45; color: var(--muted, var(--soft)); }
 figcaption b { font-weight: 600; color: var(--strong, #fff); }
